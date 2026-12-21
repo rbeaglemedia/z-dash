@@ -1,0 +1,230 @@
+{
+ "onRoad": {
+  "runway": {
+   "live_vs_live_first_diff_frame": 141,
+   "new_vs_live_first_diff_frame": 0,
+   "rotate_frame": 103,
+   "liftoff_s": [
+    4.7,
+    4.5
+   ]
+  },
+  "runway_nos": {
+   "live_vs_live_first_diff_frame": 87,
+   "new_vs_live_first_diff_frame": 0,
+   "rotate_frame": 51,
+   "liftoff_s": [
+    2.9,
+    2.4
+   ]
+  }
+ },
+ "onRoadAccelSameAsLive_ok": false,
+ "accel": {
+  "runway": {
+   "rotate_s": 3.27,
+   "liftoff_s": 4.5,
+   "surface": "paved"
+  },
+  "offroad": {
+   "rotate_s": null,
+   "liftoff_s": 38.3,
+   "surface": "grass"
+  },
+  "offroad_nos": {
+   "rotate_s": 2.33,
+   "liftoff_s": 3.47,
+   "surface": "grass"
+  },
+  "runway_nos": {
+   "rotate_s": 1.27,
+   "liftoff_s": 2.4,
+   "surface": "paved"
+  }
+ },
+ "accel_live_runway": {
+  "runway": {
+   "rotate_s": 3.47,
+   "liftoff_s": 4.7,
+   "surface": "n/a"
+  },
+  "runway_nos": {
+   "rotate_s": 1.73,
+   "liftoff_s": 2.9,
+   "surface": "n/a"
+  }
+ },
+ "offroadSlowerButLifts_ok": true,
+ "roofLand": {
+  "x": -312,
+  "y": 26,
+  "z": -737.2,
+  "mph": 49,
+  "ground": true,
+  "gy": 26
+ },
+ "roofStop": {
+  "x": -311.9,
+  "y": 26,
+  "z": -724.3,
+  "mph": 0,
+  "ground": true,
+  "gy": 26
+ },
+ "rooftop": {
+  "landing": "BUMP",
+  "toast": 1,
+  "stop_s": 1.23,
+  "off_roof_s": 3.4,
+  "after3s": {
+   "x": -307.3,
+   "y": 1.41,
+   "z": -577.3,
+   "mph": 100,
+   "ground": false,
+   "gy": 0
+  },
+  "padHit": 1
+ },
+ "roofHardWall": false,
+ "roofHardLW": null,
+ "roofHardAt": {
+  "x": -262,
+  "y": 62.02,
+  "z": 1103.4,
+  "mph": 24,
+  "ground": false,
+  "gy": 62
+ },
+ "roofHard": {
+  "hit": true,
+  "wallHit": false,
+  "leftRoof_s": 5.73,
+  "end": {
+   "x": -262.1,
+   "y": 60.99,
+   "z": 1289,
+   "mph": 111,
+   "ground": false,
+   "gy": 0
+  }
+ },
+ "ramp": {
+  "launched": true,
+  "launch_mph_at": 2.7,
+  "maxY": 80.1,
+  "end": {
+   "x": 62.2,
+   "y": 46.6,
+   "z": 1200.9,
+   "mph": 109,
+   "ground": false,
+   "gy": 0
+  }
+ },
+ "tunnel": {
+  "through": true,
+  "t": 6.4,
+  "walls": 0,
+  "hards": 0,
+  "minMphInside": 106,
+  "end": {
+   "x": -450,
+   "y": 0,
+   "z": 761.8,
+   "mph": 161,
+   "ground": true,
+   "gy": 0
+  }
+ },
+ "tunnelHop": {
+  "ceilHits": 1,
+  "maxY": 8.6,
+  "hards": 0,
+  "landed_s": null,
+  "end": {
+   "x": -449.6,
+   "y": 0.59,
+   "z": 761.3,
+   "mph": 109,
+   "ground": false,
+   "gy": 0
+  },
+  "moving": true
+ },
+ "wallHead": {
+  "hards": 1,
+  "wall": {
+   "a": 90,
+   "n": [
+    0,
+    -1
+   ]
+  },
+  "end": {
+   "x": 394.4,
+   "y": 8.73,
+   "z": 1663.7,
+   "mph": 78,
+   "ground": false,
+   "gy": 0
+  },
+  "outside": true,
+  "notReset": true
+ },
+ "wallGlance": {
+  "skims": 0,
+  "hards": 1,
+  "wall": {
+   "a": 86,
+   "n": [
+    0,
+    -1
+   ]
+  },
+  "end": {
+   "x": 367.6,
+   "y": 36.21,
+   "z": 1683.8,
+   "mph": 10,
+   "ground": false,
+   "gy": 0
+  }
+ },
+ "world": {
+  "objs": 110,
+  "buildings": 91,
+  "tallest": 239,
+  "pads": [
+   26,
+   239,
+   62,
+   18,
+   34,
+   8,
+   8,
+   8,
+   8
+  ],
+  "ringsInside": 0,
+  "runway": "paved",
+  "roads": [
+   281,
+   252,
+   500,
+   56
+  ]
+ },
+ "rooftopLandToastStopTakeoff_ok": true,
+ "roofHardHitThenLeaves_ok": true,
+ "rampLaunchToFlying_ok": true,
+ "tunnelDriveThrough_ok": true,
+ "tunnelCeilingGentle_ok": true,
+ "buildingHitNoReset_ok": true,
+ "glancingSkim_ok": false,
+ "worldShape_ok": true,
+ "noErrors_ok": true
+}
+ERRORS []
+FAILS onRoadAccelSameAsLive glancingSkim
+FAIL

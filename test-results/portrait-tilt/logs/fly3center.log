@@ -1,0 +1,1 @@
+{"turn": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "climb": {"max_off_centre_pct": 0, "cam_roll": 0}, "dive": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "barrel_roll": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "stall_flip": {"max_off_centre_pct": 0, "cam_roll": 0}, "runway": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "PASS_centred": true, "errors": []}

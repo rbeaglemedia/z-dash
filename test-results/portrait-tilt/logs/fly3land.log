@@ -1,0 +1,173 @@
+{
+ "slow_float_stop": {
+  "before_live": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.026,
+    "pitch_deg": 0.43,
+    "roll_deg": 1.18,
+    "pos_step_m": 0.722
+   },
+   "end_mph": 0,
+   "end_z": 391.9
+  },
+  "live_rerun_end": [
+   0,
+   391.8
+  ],
+  "after_world": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.026,
+    "pitch_deg": 0.15,
+    "roll_deg": 0.43,
+    "pos_step_m": 0.722
+   },
+   "end_mph": 0,
+   "end_z": 390.9
+  }
+ },
+ "rough": {
+  "before_live": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.269,
+    "pitch_deg": 15.06,
+    "roll_deg": 1.09,
+    "pos_step_m": 1.545
+   },
+   "end_mph": 43,
+   "end_z": 569.3
+  },
+  "live_rerun_end": [
+   43,
+   569.3
+  ],
+  "after_world": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.272,
+    "pitch_deg": 3.94,
+    "roll_deg": 0.39,
+    "pos_step_m": 1.545
+   },
+   "end_mph": 48,
+   "end_z": 578.2
+  }
+ },
+ "rough_stop": {
+  "before_live": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.274,
+    "pitch_deg": 4.31,
+    "roll_deg": 1.13,
+    "pos_step_m": 1.07
+   },
+   "end_mph": 0,
+   "end_z": 346.7
+  },
+  "live_rerun_end": [
+   0,
+   346.7
+  ],
+  "after_world": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.276,
+    "pitch_deg": 1.14,
+    "roll_deg": 1.06,
+    "pos_step_m": 1.07
+   },
+   "end_mph": 0,
+   "end_z": 346.9
+  }
+ },
+ "hard_hit": {
+  "before_live": {
+   "kind": "HARD HIT",
+   "max_frame_jump": {
+    "y_m": 1.939,
+    "pitch_deg": 65.91,
+    "roll_deg": 0.16,
+    "pos_step_m": 0.719
+   },
+   "end_mph": 10,
+   "end_z": 382.7
+  },
+  "live_rerun_end": [
+   10,
+   382.7
+  ],
+  "after_world": {
+   "kind": "HARD HIT",
+   "max_frame_jump": {
+    "y_m": 1.939,
+    "pitch_deg": 17.09,
+    "roll_deg": 0.22,
+    "pos_step_m": 0.719
+   },
+   "end_mph": 4,
+   "end_z": 366.7
+  }
+ },
+ "banked_rough_stop": {
+  "before_live": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.283,
+    "pitch_deg": 16.49,
+    "roll_deg": 5.42,
+    "pos_step_m": 1.379
+   },
+   "end_mph": 0,
+   "end_z": 428.1
+  },
+  "live_rerun_end": [
+   0,
+   428.2
+  ],
+  "after_world": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.284,
+    "pitch_deg": 4.36,
+    "roll_deg": 1.35,
+    "pos_step_m": 1.379
+   },
+   "end_mph": 0,
+   "end_z": 428.8
+  }
+ },
+ "slow_rough_stop": {
+  "before_live": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.26,
+    "pitch_deg": 7.23,
+    "roll_deg": 5.7,
+    "pos_step_m": 0.687
+   },
+   "end_mph": 0,
+   "end_z": 324.8
+  },
+  "live_rerun_end": [
+   0,
+   324.8
+  ],
+  "after_world": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.258,
+    "pitch_deg": 1.78,
+    "roll_deg": 1.05,
+    "pos_step_m": 0.687
+   },
+   "end_mph": 0,
+   "end_z": 324.9
+  }
+ }
+}
+ERRORS []
+FAILS rough_outcome hard_hit_outcome
+FAIL

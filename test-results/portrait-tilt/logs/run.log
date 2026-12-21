@@ -1,0 +1,13 @@
+START 2026-12-21T23:34:31+00:00
+=== smoke ===
+smoke exit 0
+=== fly3 ===
+=== fly3approach 2026-12-21T23:34:43+00:00
+fly3approach exit 0
+=== fly3center 2026-12-21T23:35:29+00:00
+fly3center exit 0
+=== fly3closed 2026-12-21T23:36:04+00:00
+fly3closed exit 0
+=== fly3facing 2026-12-21T23:36:32+00:00
+fly3facing exit 0
+=== fly3glide 2026-12-21T23:36:58+00:00

@@ -1,0 +1,3 @@
+{"90_3_-40": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0], "small2": [0, 0], "sweep_max_jump_deg": 2.51}, "90_10_-75": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0], "small2": [0, 0], "sweep_max_jump_deg": 2.49}, "270_-5_50": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0], "small2": [0, 0], "sweep_max_jump_deg": 1.64}, "0_45_2": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0.17], "small2": [0, 0], "sweep_max_jump_deg": 2.11}, "pause_center": {"lr": 0, "climb": -0.0, "g0": true}, "errors": []}
+{"center_zero": true, "30deg_full": true, "pull_sign": true, "deadzone_2deg": true, "no_jumps": true, "pause_center_same": true, "no_errors": true}
+ALL PASS

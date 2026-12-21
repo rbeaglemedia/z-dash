@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/agent/repos/z-dash-tools/tests/fly3/fly3gtatest.py", line 56, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/agent/repos/z-dash-tools/tests/fly3/fly3gtatest.py", line 20, in main
+    if not q['ground']: r['takeoff_s']=round((await pg.evaluate('FLY.P.simT')-t0),2);break
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
