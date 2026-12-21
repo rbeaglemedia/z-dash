@@ -192,10 +192,40 @@ body.kidon #btnNeonZ { display: none !important; }
 .fps.hidden { display: none; }
 .tgl.on { border-color: #ff2a3d; color: #fff; box-shadow: 0 0 10px rgba(255,42,61,.4); }
 .rotate { display: none; }
+body.show-rotate .rotate, body.kidon .rotate { display: none; }
+body.show-rotate .rotate { display: flex; position: fixed; inset: 0; z-index: 250; background: #000; color: #ff2a3d; align-items: center; justify-content: center; text-align: center; font: 700 16px 'Orbitron', sans-serif; letter-spacing: 2px; line-height: 2.2; flex-direction: column; gap: 18px; padding: 24px; }
 @media (orientation: portrait) and (max-width: 700px) {
-  .rotate { display: flex; position: fixed; inset: 0; z-index: 100; background: #000; color: #ff2a3d; align-items: center; justify-content: center; text-align: center; font: 700 16px 'Orbitron', sans-serif; letter-spacing: 2px; line-height: 2.2; }
-  .rotate div { font-size: 14px; } 
+  body.kidon .rotate { display: flex; position: fixed; inset: 0; z-index: 250; background: #000; color: #ff2a3d; align-items: center; justify-content: center; text-align: center; font: 700 16px 'Orbitron', sans-serif; letter-spacing: 2px; line-height: 2.2; flex-direction: column; gap: 18px; padding: 24px; }
 }
+body.show-rotate .rotate div { font-size: 14px; }
+.rotate .usebtn { display: none; margin-top: 8px; min-height: 52px; min-width: min(280px, 86vw); padding: 12px 22px; font: 800 15px 'Orbitron', sans-serif; letter-spacing: 2px; color: #fff; background: rgba(255,42,61,.18); border: 2px solid #ff2a3d; box-shadow: 0 0 18px rgba(255,42,61,.45); cursor: pointer; }
+body.show-rotate:not(.kidon) .rotate .usebtn { display: inline-flex; align-items: center; justify-content: center; }
+body.kidon .rotate .usebtn { display: none !important; }
+#btnOrient { min-height: 28px; letter-spacing: 1px; }
+#btnOrient.on { color: #fff; border-color: var(--red); }
+/* ---- portrait driver layout (opt-in; landscape HUD stays unchanged) ---- */
+body.zd-portrait #app { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+body.zd-portrait #hdr { height: auto; min-height: 44px; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 88px 6px 8px; }
+body.zd-portrait .brand { min-width: 0; }
+body.zd-portrait #tabs { order: 5; flex: 1 0 100%; width: 100%; gap: 4px; padding: 2px 0 4px; flex-wrap: wrap; overflow: visible; white-space: normal; }
+body.zd-portrait #tabs button { min-height: 40px; flex: 1 1 18%; font-size: 12px; letter-spacing: .6px; padding: 8px 6px; border-color: #2a0b10; }
+body.zd-portrait .right { min-width: 0; gap: 6px; margin-left: auto; }
+body.zd-portrait #btnOrient, body.zd-portrait #btnLayout, body.zd-portrait #btnFs { min-height: 40px; padding: 8px 10px; font-size: 12px; }
+body.zd-portrait #btnSettings { font-size: 22px; min-width: 40px; min-height: 40px; }
+body.zd-portrait .modebtn { left: 10px; right: 10px; width: auto; bottom: auto; display: flex; }
+body.zd-portrait .modebtn button { flex: 1; min-height: 48px; font-size: 16px; letter-spacing: 3px; padding: 10px 12px; }
+body.zd-portrait .chips { left: 8px; right: 8px; bottom: max(10px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+body.zd-portrait .chips button { min-height: 40px; font-size: 12px; padding: 8px 10px; }
+body.zd-portrait .big { left: 12px; right: 12px; width: auto; min-height: 48px; }
+body.zd-portrait #btnFill { left: 12px; right: auto; width: 42%; min-height: 48px; bottom: 14px; }
+body.zd-portrait #btnPowerOff { left: auto; right: 12px; width: 52%; }
+body.zd-portrait #btnFluid { left: auto; right: 12px; }
+body.zd-portrait .codes.on { flex-direction: column; }
+body.zd-portrait .codes .list, body.zd-portrait .codes .side { flex: 1 1 auto; min-height: 0; }
+body.zd-portrait .ltoggles { grid-template-columns: 1fr; }
+body.zd-portrait #startBtns .mainbtns { flex-direction: column; width: min(360px, 90vw); }
+body.zd-portrait #startBtns .alt { flex-wrap: wrap; justify-content: center; }
+body.zd-portrait .popup { top: 28%; }
 
 /* codes badge + fading toast */
 #tabs .badge { display: inline-block; min-width: 15px; height: 15px; line-height: 15px; margin-left: 4px; padding: 0 3px; border-radius: 8px; background: var(--red); color: #fff; font-size: 10px; letter-spacing: 0; text-align: center; vertical-align: 1px; }
@@ -704,7 +734,7 @@ body:not(.kidon) #kFpsRow { display: none; }
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Z-DASH">
 <meta name="application-name" content="Z-DASH">
-<script>window.ZD_BUILD = '1792863877-world33';
+<script>window.ZD_BUILD = '1797841103-world42';
 /* offline: the service worker caches the app so it runs with no internet after one online visit. Pages load network-first,
    so a new deploy shows straight away. If a newer build takes over while this page is open: reload once by itself when
    nothing is in progress, otherwise show a small "Update ready" button. */
@@ -756,7 +786,7 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
     <div class="right">
       <a id="btnNeonZ" class="neonz" href="jr.html" title="Kid Z" aria-label="Kid Z"><b>Z</b><small>KID Z</small></a>
       <span id="srcChip" class="chip"><i></i><b>SIM</b></span>
-      <button id="btnFs" class="editbtn fsbtn hidden" title="Tap for fullscreen">⛶<span class="lbl"> FULL</span></button><button id="btnLayout" class="editbtn" title="Edit Drive-screen layout (or long-press the Drive screen)">✎<span class="lbl"> LAYOUT</span></button><button id="btnSettings" class="icon" title="Settings">⚙</button>
+      <button id="btnFs" class="editbtn fsbtn hidden" title="Tap for fullscreen">⛶<span class="lbl"> FULL</span></button><button id="btnOrient" class="editbtn" title="Switch Portrait / Landscape">▯<span class="lbl"> PORT</span></button><button id="btnLayout" class="editbtn" title="Edit Drive-screen layout (or long-press the Drive screen)">✎<span class="lbl"> LAYOUT</span></button><button id="btnSettings" class="icon" title="Settings">⚙</button>
     </div>
   </header>
 
@@ -846,7 +876,6 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
   <div id="poweroff" class="overlay hidden"><canvas id="cv-off"></canvas><div class="hint">TAP TO START A NEW TRIP</div></div>
 
   <div id="fps" class="fps hidden">-- FPS</div>
-  <div id="rotate" class="rotate"><div>↻<br>ROTATE YOUR PHONE TO LANDSCAPE</div></div>
   <div id="settings" class="overlay hidden">
     <div class="panel">
       <div class="kidrow"><button id="tglKid" class="tgl kidtgl">PASSENGER MODE: OFF</button><span class="mute">Kids' version of the dash for a young passenger: DRIVE · CAR · ROAD game · BOOST · GARAGE. Your screens, layout and live data stay exactly as they are, and this same toggle brings them back.</span></div>
@@ -854,6 +883,8 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
       <div class="linkrow" id="shareRow"><button id="btnShare" class="tgl">SHARE TO PASSENGER</button><span class="mute" id="shareMsg">Send live data from this phone to her iPad's Passenger Mode (same Wi-Fi or this phone's hotspot, no internet needed). Pair once per drive with two QR codes.</span></div>
       <div class="linkrow passrow" id="passRow"><button id="btnPass" class="tgl">SET PARENT PASSCODE</button><span class="mute" id="passStat"></span></div>
       <div class="regrow" id="regRow"><button id="btnRegDrv" class="tgl">REGISTER AS DRIVER DEVICE</button></div>
+      <h3>ORIENTATION <span class="mute">· landscape stays locked unless you switch · saved on this phone</span></h3>
+      <div class="row"><button id="tglOrient" class="tgl">PORTRAIT MODE: OFF</button><span class="mute small">One tap switches the dash to a stacked portrait layout. Landscape stays the default so the phone can sit on the mount.</span></div>
       <h3>PERFORMANCE <span class="mute">· for slower phones · saved on this phone</span></h3>
       <div class="row">
         <button id="tglLow" class="tgl">LOW DETAIL: OFF</button><button id="tglWake" class="tgl on">KEEP SCREEN ON: ON</button><span id="wakeStat" class="mute small wakestat"></span>
@@ -916,6 +947,7 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
     </div>
   </div>
 </div>
+<div id="rotate" class="rotate"><div>↻<br>ROTATE YOUR PHONE TO LANDSCAPE</div><button type="button" id="btnUsePortrait" class="usebtn">USE PORTRAIT MODE</button></div>
 <div id="layoutEd" class="overlay hidden">
   <div class="ledit">
     <h3>DRIVE SCREEN LAYOUT <span class="mute">· the car and grid always stay · saved on this phone</span></h3>
@@ -9582,6 +9614,36 @@ var qrcode = function() {
   const ZD = window.ZD, C = ZD.CAR, COL = ZD.COL, T = ZD.text, $ = (s) => document.querySelector(s);
   const params = new URLSearchParams(location.search);
 
+  // Portrait Mode is opt-in. Landscape stays the default so a mounted phone does not flip.
+  ZD.portrait = {
+    KEY: 'zdash.orient',
+    pref() {
+      if (params.get('portrait') === '1') return 'portrait';
+      if (params.get('portrait') === '0') return 'landscape';
+      try { return localStorage.getItem(this.KEY) === 'portrait' ? 'portrait' : 'landscape'; } catch (e) { return 'landscape'; }
+    },
+    kid() { return document.body.classList.contains('kidon'); },
+    viewPortrait() { return window.innerHeight > window.innerWidth; },
+    on() { return !this.kid() && this.pref() === 'portrait'; },
+    lock(mode) { try { const o = screen.orientation; if (o && o.lock) o.lock(mode).catch(() => {}); } catch (e) {} },
+    set(mode, persist) {
+      const next = mode === 'portrait' ? 'portrait' : 'landscape';
+      if (persist !== false && !params.has('portrait')) try { localStorage.setItem(this.KEY, next); } catch (e) {}
+      this.lock(next);
+      this.sync();
+    },
+    sync() {
+      const kid = this.kid(), pref = this.pref(), viewP = this.viewPortrait();
+      const layout = !kid && pref === 'portrait';
+      document.body.classList.toggle('zd-portrait', layout);
+      const show = kid ? (viewP && window.innerWidth <= 700) : (pref !== 'portrait' && viewP);
+      document.body.classList.toggle('show-rotate', show);
+      const btn = $('#btnOrient'); if (btn) { btn.classList.toggle('on', pref === 'portrait'); btn.textContent = pref === 'portrait' ? 'LAND' : 'PORT'; btn.title = pref === 'portrait' ? 'Switch to Landscape' : 'Switch to Portrait Mode'; }
+      const tg = $('#tglOrient'); if (tg) { tg.textContent = `PORTRAIT MODE: ${pref === 'portrait' ? 'ON' : 'OFF'}`; tg.classList.toggle('on', pref === 'portrait'); }
+      const mb = $('#modeBtn'); if (mb && !layout) { mb.style.top = ''; mb.style.bottom = ''; }
+    },
+  };
+
   const S = {
     F: null, hist: [], scorer: new ZD.ShiftScorer(), dyno: new ZD.RoadDyno(), trip: null, screen: 'drive',
     src: null, yaw: 0.75, autoRot: true, lastDrag: 0, wheelAng: 0, lastShift: null, motion: { lat: 0, lon: 0 },
@@ -9830,6 +9892,7 @@ var qrcode = function() {
 
   // ---------------- screens ----------------
   function drawDrive() {
+    if (ZD.portrait && ZD.portrait.on()) return drawDrivePortrait();
     let { ctx, w, h } = ZD.fit($('#cv-drive')); const f = S.F || {}, nowT = performance.now(), dt = Math.min(0.05, (nowT - (S.driveT || nowT)) / 1000); S.driveT = nowT;
     if (!drawChase(ctx, w, h, f, dt)) ZD.grid(ctx, w, h, 32, 0.045);
     // HUD is laid out on a virtual canvas 378 px tall and scaled to the real height, so fonts/panels scale with the
@@ -9923,15 +9986,107 @@ var qrcode = function() {
     if (L.afr) { if (has('afr')) strip.push(`AFR ${ZD.fmt(f.afr, 1)}`); if (has('ethanol')) strip.push(`E${ZD.fmt(f.ethanol, 0)}`); }
     if (strip.length) { const swx = 0; const sw = strip.length * 88 + 16; ZD.panel(ctx, w / 2 - sw / 2, h - 34, sw, 26); strip.forEach((t, i) => T(ctx, t, w / 2 - sw / 2 + 8 + 44 + i * 88, h - 16, 12, COL.TXT, 'center', 'num', 600)); }
     ctx.restore();
+    const mb = $('#modeBtn'); if (mb) { mb.style.top = ''; mb.style.bottom = ''; }
+  }
+
+  function portraitLayoutView(cp) {
+    const L = Object.assign({}, ZD.layout.view(cp));
+    if (ZD.layout.which() === 'STANDARD') L.temps = true; // portrait STANDARD glance grid includes temps
+    return L;
+  }
+  function drawDrivePortrait() {
+    let { ctx, w, h } = ZD.fit($('#cv-drive')); const f = S.F || {}, nowT = performance.now(), dt = Math.min(0.05, (nowT - (S.driveT || nowT)) / 1000); S.driveT = nowT;
+    ZD.grid(ctx, w, h, 32, 0.045);
+    const SL = S.ex ? S.ex.cfg.shiftLight[S.mode] : { start: 5800, shift: 7000 };
+    const gNow = f.gear >= 1 ? f.gear : (f.clutch !== true && S.scorer && S.scorer.gear) || 0, topGear = gNow >= (C.topGear || 6), SLc = topGear ? { start: C.redline - 800, shift: C.redline - 300 } : SL;
+    const rpm = f.rpm || 0, shiftNow = rpm >= SLc.shift && (f.throttle || 0) > 15 && f.clutch !== true, flash = shiftNow && Math.floor(performance.now() / 80) % 2; S.cue = { gear: gNow, top: topGear, shiftNow, label: !topGear };
+    const cp = viewCaps(), L = portraitLayoutView(cp), has = (k) => !cp || cp.has(k);
+    const accent = S.mode === 'cruise' ? '#3ee6ff' : '#ff2a3d';
+    const pad = 10, tachH = L.tach ? 44 : 6;
+    if (L.tach) {
+      const x0 = pad, x1 = w - pad, y0 = 8, bh = 26, maxR = 8000, n = 64, segW = (x1 - x0) / n;
+      for (let i = 0; i < n; i++) {
+        const r = (i / n) * maxR, lit = r < rpm; let col;
+        if (!lit) col = r >= C.redline ? '#3a0d13' : r >= SLc.start && r < SLc.shift ? '#1f1012' : '#140a0c';
+        else if (shiftNow) col = flash ? '#ffffff' : accent;
+        else if (r < SLc.start) col = '#5a1a22';
+        else { const t = ZD.clamp((r - SLc.start) / (SLc.shift - SLc.start), 0, 1); col = t < 0.5 ? `rgb(${Math.round(62 + 193 * t * 2)},${Math.round(230 - 54 * t * 2)},${Math.round(255 - 223 * t * 2)})` : `rgb(255,${Math.round(176 - 134 * (t - 0.5) * 2)},${Math.round(32 + 29 * (t - 0.5) * 2)})`; }
+        ctx.fillStyle = col; const hh = bh * (0.55 + 0.45 * (i / n));
+        if (lit && r >= SLc.start) { ctx.shadowColor = col; ctx.shadowBlur = 8; }
+        ctx.fillRect(x0 + i * segW + 1, y0 + bh - hh, segW - 2, hh); ctx.shadowBlur = 0;
+      }
+      const mx = x0 + (SL.shift / maxR) * (x1 - x0); ctx.fillStyle = accent; ctx.fillRect(mx - 1, y0 - 4, 2, bh + 6);
+      S.edgeOn = shiftNow && flash; S.edgeMode = S.mode;
+      for (let k = 0; k <= 8; k++) T(ctx, String(k), x0 + (k / 8) * (x1 - x0), y0 + bh + 12, 10, k >= 8 ? COL.RED : COL.MUTE, 'center');
+    } else S.edgeOn = false;
+    const heroY = tachH + 10, heroH = ZD.clamp(h * 0.32, 168, 280), sideW = ZD.clamp(w * 0.28, 96, 150);
+    const gear = f.gear === 0 ? 'N' : f.gear >= 1 ? String(f.gear) : S.scorer.gear && f.clutch !== true ? String(S.scorer.gear) : '–';
+    if (L.speed) {
+      ZD.panel(ctx, pad, heroY, sideW, heroH); T(ctx, 'SPEED', pad + 10, heroY + 18, 11, COL.MUTE, 'left', 'txt', 700);
+      T(ctx, ZD.fmt(f.speed, 0), pad + sideW / 2, heroY + heroH * 0.62, Math.min(78, sideW * 0.62), '#ffffff', 'center', 'num', 800, 14);
+      T(ctx, 'MPH', pad + sideW - 10, heroY + heroH - 12, 12, COL.MUTE, 'right', 'txt', 700);
+    }
+    if (L.gear) {
+      const gx = w - pad - sideW; S.gearRect = [gx, heroY, sideW, heroH];
+      ctx.save(); ctx.strokeStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 12; ctx.lineWidth = 2; ctx.strokeRect(gx, heroY, sideW, heroH); ctx.fillStyle = S.mode === 'cruise' ? 'rgba(62,230,255,.06)' : 'rgba(255,42,61,.08)'; ctx.fillRect(gx, heroY, sideW, heroH); ctx.restore();
+      T(ctx, 'GEAR', gx + 10, heroY + 18, 11, COL.MUTE, 'left', 'txt', 700);
+      T(ctx, gear, gx + sideW / 2, heroY + heroH * 0.68, Math.min(96, sideW * 0.78), '#ffffff', 'center', 'num', 800, 20);
+    }
+    const carX = pad + (L.speed ? sideW + 6 : 0), carW = w - carX - pad - (L.gear ? sideW + 6 : 0);
+    if (!drawChase(ctx, w, h, f, dt, { x: carX, y: heroY, w: Math.max(40, carW), h: heroH })) { /* grid already drawn */ }
+    const modeH = L.mode ? 56 : 8, modeY = heroY + heroH + 8;
+    const mb = $('#modeBtn'); if (mb) { mb.style.top = modeY + 'px'; mb.style.bottom = 'auto'; }
+    const tileTop = modeY + modeH + 6, tileBot = h - 8, tileH = Math.max(72, tileBot - tileTop);
+    const tiles = [];
+    const tempsOn = !!L.temps, race = S.mode === 'race';
+    if (race) {
+      if (L.boost && has('boost')) tiles.push('boost');
+      if (tempsOn && has('iat')) tiles.push('iat');
+      if (L.score) tiles.push('score');
+      if (tempsOn && has('coolant')) tiles.push('coolant');
+    } else {
+      if (tempsOn && has('coolant')) tiles.push('coolant');
+      if (tempsOn && has('oil')) tiles.push('oil');
+      if (tempsOn && has('iat')) tiles.push('iat');
+      if (L.score || L.popup) tiles.push('shift');
+    }
+    if (L.boost && has('boost') && !tiles.includes('boost') && ZD.layout.which() !== 'STANDARD') tiles.push('boost');
+    if (ZD.layout.which() === 'FULL') {
+      if (L.fuel) tiles.push('fuel');
+      if (L.afr && has('afr')) tiles.push('afr');
+      if (L.tpms) tiles.push('tpms');
+      if (!race && tempsOn && has('coolant') && !tiles.includes('coolant')) tiles.push('coolant');
+    }
+    const cols = tiles.length <= 2 ? Math.max(1, tiles.length) : 2, rows = Math.ceil(Math.max(1, tiles.length) / cols);
+    const tw = (w - pad * 2 - 8 * (cols - 1)) / cols, th = Math.max(68, (tileH - 8 * (rows - 1)) / rows);
+    const sc = S.scorer;
+    tiles.forEach((k, i) => {
+      const c = i % cols, r = Math.floor(i / cols), x = pad + c * (tw + 8), y = tileTop + r * (th + 8);
+      ZD.panel(ctx, x, y, tw, th);
+      const big = Math.min(36, th * 0.42), midY = y + th * 0.62;
+      if (k === 'boost') { const b = f.boost, pos = b != null && b > 0.5; T(ctx, 'BOOST', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, b != null ? ((b >= 0 ? '+' : '') + b.toFixed(1)) : '--', x + tw / 2, midY, big, pos ? '#ff2a3d' : '#fff', 'center', 'num', 800, pos ? 10 : 0); T(ctx, 'PSI', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
+      else if (k === 'coolant') { const v = f.coolant, hot = v != null && v > 225; T(ctx, 'COOLANT', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(v, 0), x + tw / 2, midY, big, hot ? '#ff2a3d' : '#fff', 'center', 'num', 800, hot ? 10 : 0); T(ctx, '°F', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
+      else if (k === 'oil') { const v = f.oil, hot = v != null && v > 260; T(ctx, 'OIL', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(v, 0), x + tw / 2, midY, big, hot ? '#ff2a3d' : '#fff', 'center', 'num', 800, hot ? 10 : 0); T(ctx, '°F', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
+      else if (k === 'iat') { const v = f.iat, hot = v != null && v > 150; T(ctx, 'IAT', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(v, 0), x + tw / 2, midY, big, hot ? '#ffb020' : '#fff', 'center', 'num', 800); T(ctx, '°F', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
+      else if (k === 'score') { T(ctx, 'SCORE', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, sc.total.toLocaleString(), x + tw / 2, midY - 4, Math.min(28, big), '#fff', 'center', 'num', 800, 8); T(ctx, sc.combo >= 2 ? `COMBO ×${sc.combo}` : (S.lastShift ? `LAST ${S.lastShift.rating}` : 'NO SHIFTS YET'), x + tw / 2, y + th - 12, 12, sc.combo >= 2 ? COL.RED : COL.MUTE, 'center', 'txt', 700); }
+      else if (k === 'shift') { T(ctx, 'LAST SHIFT', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, S.lastShift ? S.lastShift.rating : '—', x + tw / 2, midY - 2, Math.min(26, big), S.lastShift && S.lastShift.rating === 'PERFECT' ? '#3ee6ff' : '#fff', 'center', 'num', 800); T(ctx, S.lastShift ? `${S.lastShift.from}→${S.lastShift.to}` : 'NO SHIFTS YET', x + tw / 2, y + th - 12, 12, COL.MUTE, 'center', 'txt', 700); }
+      else if (k === 'fuel') { T(ctx, 'FUEL', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); fuelBar(ctx, x + 10, y + th / 2 - 4, Math.max(40, tw - 70), 10); }
+      else if (k === 'afr') { T(ctx, 'AFR', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(f.afr, 1), x + tw / 2, midY, big, afrCol(f.afr || 14.7), 'center', 'num', 800); }
+      else if (k === 'tpms') { T(ctx, 'TIRES PSI', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); const tp = f.tpms || {}; T(ctx, `FL ${tp.FL != null ? tp.FL.toFixed(0) : '--'}  FR ${tp.FR != null ? tp.FR.toFixed(0) : '--'}`, x + tw / 2, y + th * 0.52, 14, COL.TXT, 'center', 'num', 700); T(ctx, `RL ${tp.RL != null ? tp.RL.toFixed(0) : '--'}  RR ${tp.RR != null ? tp.RR.toFixed(0) : '--'}`, x + tw / 2, y + th * 0.78, 14, COL.TXT, 'center', 'num', 700); }
+    });
+    { const np = $('#npDrive'), show = !!L.music && !!ZD.Music; if (show) { if (!np.dataset.bound) { ZD.npBind(np); np.dataset.bound = 1; } const nw = Math.min(300, w - 20), nh = 52, key = ['p', Math.round(w / 2 - nw / 2), Math.round(h - nh - 8)].join(',');
+        if (np.dataset.k !== key) { np.dataset.k = key; np.style.left = `${w / 2 - nw / 2}px`; np.style.top = `${h - nh - 8}px`; np.style.transform = 'none'; } }
+      np.classList.toggle('hidden', !show); }
   }
 
   // center-stage 3D chase car, drawn before the overlays
-  function drawChase(ctx, w, h, f, dt) {
+  function drawChase(ctx, w, h, f, dt, box) {
     const X = ZD.Xray; if (!X || !X.ready || !X.renderChase) return false;
     S.wheelAng += ((f.speed || 0) * 0.44704 / 0.34) * dt;
     // horizon glow
-    const hz = h * 0.42, g = ctx.createLinearGradient(0, hz - 70, 0, hz + 40); g.addColorStop(0, 'rgba(255,42,61,0)'); g.addColorStop(0.7, 'rgba(255,42,61,0.10)'); g.addColorStop(1, 'rgba(255,42,61,0)'); ctx.fillStyle = g; ctx.fillRect(0, hz - 70, w, 110);
-    X.renderChase(ctx, 0, 40, w, h - 40, { t: performance.now() / 1000, speed: f.speed, lonG: f.lonG, latG: f.latG, brake: f.brake, shifting: f.clutch === true, wheelAng: S.wheelAng }, dt);
+    const hz = (box ? box.y + box.h * 0.42 : h * 0.42), g = ctx.createLinearGradient(0, hz - 70, 0, hz + 40); g.addColorStop(0, 'rgba(255,42,61,0)'); g.addColorStop(0.7, 'rgba(255,42,61,0.10)'); g.addColorStop(1, 'rgba(255,42,61,0)'); ctx.fillStyle = g; ctx.fillRect(box ? box.x : 0, hz - 70, box ? box.w : w, 110);
+    if (box) X.renderChase(ctx, box.x, box.y, box.w, box.h, { t: performance.now() / 1000, speed: f.speed, lonG: f.lonG, latG: f.latG, brake: f.brake, shifting: f.clutch === true, wheelAng: S.wheelAng }, dt);
+    else X.renderChase(ctx, 0, 40, w, h - 40, { t: performance.now() / 1000, speed: f.speed, lonG: f.lonG, latG: f.latG, brake: f.brake, shifting: f.clutch === true, wheelAng: S.wheelAng }, dt);
     return true;
   }
 
@@ -9987,7 +10142,8 @@ var qrcode = function() {
       { show: has('relThr'), lab: 'THROTTLE', big: n(f.relThr, 0), sub: '% RELATIVE', sub2: f.cmdThr != null ? `CMD ${n(f.cmdThr, 0)}%` : '' },
       { show: has('maf'), lab: 'MAF', big: n(f.maf, 1), sub: 'G/S' }, { show: has('absLoad'), lab: 'ABS LOAD', big: n(f.absLoad, 0), sub: '%' }].filter((t) => t.show);
     if (!TL.length) { T(ctx, 'NO ENGINE DATA FROM THIS SOURCE', w / 2, h / 2, 13, COL.MUTE, 'center', 'txt', 700); return; }
-    const rows = TL.length > 4 ? 2 : 1, cols = Math.ceil(TL.length / rows), tw = (w - 16) / cols, th = (h - 12) / rows;
+    const portrait = !!(ZD.portrait && ZD.portrait.on());
+    const cols = portrait ? 2 : Math.ceil(TL.length / (TL.length > 4 ? 2 : 1)), rows = portrait ? Math.ceil(TL.length / 2) : (TL.length > 4 ? 2 : 1), tw = (w - 16) / cols, th = (h - 12) / rows;
     TL.forEach((t, i) => { const x = 8 + (i % cols) * tw, y = 6 + Math.floor(i / cols) * th, pw = tw - 6, ph = th - 6, big = ZD.clamp(Math.min(ph * 0.26, pw * 0.2), 16, 40);
       ZD.panel(ctx, x, y, pw, ph, t.lab);
       if (t.word) T(ctx, t.word[0], x + pw - 8, y + 15, pw < 140 ? 9 : 10, ENG_WCOL[t.word[1]], 'right', 'txt', 800);
@@ -10010,6 +10166,7 @@ var qrcode = function() {
     add('BARO', f.baro != null ? `${Math.round(f.baro)} kPa` : null); add('EVAP', f.purge != null || f.evapVp != null ? [f.purge != null ? `purge ${Math.round(f.purge)}%` : '', f.evapVp != null ? `vapor ${Math.round(f.evapVp)} Pa` : ''].filter(Boolean).join(' · ') : null);
     $('#ecuInfoBox').style.display = R.length ? '' : 'none'; const html = R.join(''); if ($('#ecuInfo').innerHTML !== html) $('#ecuInfo').innerHTML = html; }
   function drawGauges() {
+    if (ZD.portrait && ZD.portrait.on()) return drawGaugesPortrait();
     const { ctx, w, h } = ZD.fit($('#cv-gauges')), f = S.F || {};
     ZD.grid(ctx, w, h, 32, 0.035);
     const gw = Math.min(640, w - 300), cols = 5, tw = gw / cols, th = 124;
@@ -10110,6 +10267,7 @@ var qrcode = function() {
   }
 
   function drawDyno() {
+    if (ZD.portrait && ZD.portrait.on()) return drawDynoPortrait();
     const { ctx, w, h } = ZD.fit($('#cv-dyno')), run = S.lastDyno, best = S.bestDyno;
     ZD.grid(ctx, w, h, 32, 0.035);
     const gx = 50, gy = 14, gw = w - 330, gh = h - 50, r0 = 2000, r1 = 7500, vmax = 550;
@@ -10148,6 +10306,7 @@ var qrcode = function() {
 
   const tfmt = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
   function drawTrip() {
+    if (ZD.portrait && ZD.portrait.on()) return drawTripPortrait();
     const { ctx, w, h } = ZD.fit($('#cv-trip')), tr = S.trip, sc = S.scorer;
     ZD.grid(ctx, w, h, 32, 0.035);
     const tiles = [
@@ -10218,6 +10377,7 @@ var qrcode = function() {
 
   // ---------------- HANDLING (estimated from the phone's accelerometer/gyro + speed) ----------------
   function drawHandling() {
+    if (ZD.portrait && ZD.portrait.on()) return drawHandlingPortrait();
     const { ctx, w, h } = ZD.fit($('#cv-handling')), f = S.F || {};
     ZD.grid(ctx, w, h, 32, 0.035);
     const lat = f.latG || 0, lon = f.lonG || 0, v = (f.speed || 0) * 0.44704, LIM = C.tractionG || 0.85;
@@ -10284,6 +10444,7 @@ var qrcode = function() {
   }
 
   function drawRuns() {
+    if (ZD.portrait && ZD.portrait.on()) return drawRunsPortrait();
     const { ctx, w, h } = ZD.fit($('#cv-runs')), X = S.ex; if (!X) return;
     ZD.grid(ctx, w, h, 32, 0.035);
     const N = { z60: '0-60 MPH', s60130: '60-130 MPH' };
@@ -10326,6 +10487,143 @@ var qrcode = function() {
     });
   }
 
+  function drawGaugesPortrait() {
+    const { ctx, w, h } = ZD.fit($('#cv-gauges')), f = S.F || {};
+    ZD.grid(ctx, w, h, 32, 0.035);
+    const G = [
+      ['BOOST', 'PSI', f.boost, { min: -15, max: C.boostGaugeMax, zero: 0, dec: 1, colorFn: (v) => (v > 0.5 ? '#ff2a3d' : '#6d5f62') }],
+      ['AFR', 'GAS-EQ', f.afr, { min: 9, max: 20, dec: 1, colorFn: afrCol }],
+      ['ETHANOL', '% E', f.ethanol, { min: 0, max: 100, dec: 0, color: '#ffb020' }],
+      ['OIL TEMP', '°F', f.oil, { min: 100, max: 300, danger: 260 }],
+      ['COOLANT', '°F', f.coolant, { min: 100, max: 260, danger: 225 }],
+      ['INTAKE', '°F IAT', f.iat, { min: 40, max: 200, danger: 150 }],
+      ['THROTTLE', '%', f.throttle, { min: 0, max: 100 }],
+      ['TIMING', '° BTDC', f.timing, { min: -10, max: 50, dec: 1 }],
+      ['VOLTS', 'V', f.volts, { min: 10, max: 16, dec: 1, danger: 15 }],
+      ['LOAD', '%', f.load, { min: 0, max: 160 }],
+    ];
+    const cp = viewCaps(), KEYS = ['boost', 'afr', 'ethanol', 'oil', 'coolant', 'iat', 'throttle', 'timing', 'volts', 'load'], Gv = cp ? G.filter((g, i) => cp.has(KEYS[i])) : G;
+    const cols = 2, tw = (w - 16) / cols, rows = Math.ceil(Gv.length / cols);
+    const reserve = Math.max(200, h * 0.34), th = ZD.clamp((h - 10 - reserve) / rows - 4, 52, 84);
+    Gv.forEach(([lab, unit, val, o], j) => {
+      const cx = 8 + (j % cols) * tw, cy = 6 + Math.floor(j / cols) * (th + 4);
+      ZD.panel(ctx, cx, cy, tw - 6, th);
+      const danger = o.danger !== undefined && val > o.danger, r = Math.max(22, Math.min(32, (tw - 6) * 0.28));
+      ZD.arcGauge(ctx, cx + (tw - 6) / 2, cy + 48, r, val, lab, unit, Object.assign({ big: 16, lw: 5 }, o, danger ? { color: '#ffffff' } : {}));
+    });
+    const tilesH = 6 + rows * (th + 4);
+    const gH = Math.max(120, Math.min(180, h * 0.22)), fx = 8, fw = w - 16, gy = tilesH + 4;
+    ZD.panel(ctx, fx, gy, fw, gH, 'G-FORCE');
+    const R = Math.max(20, Math.min(fw, gH - 36) / 2 - 8), ccx = fx + fw / 2, ccy = gy + 18 + R, gmax = 1.2;
+    ctx.strokeStyle = 'rgba(255,42,61,.25)'; ctx.lineWidth = 1;
+    for (const g of [0.4, 0.8, 1.2]) { ctx.beginPath(); ctx.arc(ccx, ccy, (R * g) / gmax, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(ccx - R, ccy); ctx.lineTo(ccx + R, ccy); ctx.moveTo(ccx, ccy - R); ctx.lineTo(ccx, ccy + R); ctx.stroke();
+    S.gTrail.forEach(([la, lo], i) => { ctx.fillStyle = `rgba(255,42,61,${(i / S.gTrail.length) * 0.5})`; ctx.beginPath(); ctx.arc(ccx + (la / gmax) * R, ccy - (lo / gmax) * R, 2, 0, Math.PI * 2); ctx.fill(); });
+    const la = f.latG || 0, lo = f.lonG || 0;
+    ctx.fillStyle = '#fff'; ctx.shadowColor = '#ff2a3d'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(ccx + (ZD.clamp(la, -gmax, gmax) / gmax) * R, ccy - (ZD.clamp(lo, -gmax, gmax) / gmax) * R, 6, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    T(ctx, `LAT ${Math.abs(la).toFixed(2)}   LON ${lo.toFixed(2)}   PEAK ${Math.max(S.trip.peakLat, S.trip.peakLon).toFixed(2)}g`, fx + 10, gy + gH - 10, 12, COL.TXT, 'left', 'txt', 700);
+    const ty = gy + gH + 6, tH = Math.max(80, h - ty - 8), cX = 8, cW = w - 16;
+    const nb = cp && !cp.has('boost'); ZD.panel(ctx, cX, ty, cW, tH, nb ? 'THROTTLE · RPM  (20 s)' : 'THROTTLE · BOOST · RPM  (20 s)');
+    const top = ty + 26, bot = ty + tH - 10, now = S.F ? S.F.t : 0, px = (t) => cX + 4 + ((t - (now - 20)) / 20) * (cW - 8), py = (v, lo, hi) => bot - ((v - lo) / (hi - lo)) * (bot - top);
+    const line = (key, lo, hi, col, lw, glow) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(cX + 2, top - 4, cW - 4, bot - top + 8); ctx.clip(); ctx.beginPath(); let st = false;
+      for (const p of S.hist) { if (p[key] == null) continue; const X = px(p.t), Y = py(ZD.clamp(p[key], lo, hi), lo, hi); st ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); st = true; }
+      ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.shadowColor = col; ctx.shadowBlur = glow; ctx.stroke(); ctx.shadowBlur = 0; ctx.restore();
+    };
+    line('rpm', 0, 8000, 'rgba(235,235,245,.6)', 1.8, 0);
+    if (!nb) line('b', -15, C.boostGaugeMax, '#ffc040', 2.6, 6);
+    line('th', 0, 100, '#ff3b4e', 3.2, 10);
+  }
+  function drawDynoPortrait() {
+    const { ctx, w, h } = ZD.fit($('#cv-dyno')), run = S.lastDyno, best = S.bestDyno;
+    ZD.grid(ctx, w, h, 32, 0.035);
+    const gx = 42, gy = 14, gw = w - 58, gh = Math.max(140, h * 0.48), r0 = 2000, r1 = 7500, vmax = 550;
+    const X = (r) => gx + ((r - r0) / (r1 - r0)) * gw, Y = (v) => gy + gh - (v / vmax) * gh;
+    ZD.panel(ctx, gx - 34, gy - 6, gw + 44, gh + 36);
+    ctx.strokeStyle = 'rgba(255,42,61,.12)'; ctx.lineWidth = 1;
+    for (let v = 0; v <= vmax; v += 100) { ctx.beginPath(); ctx.moveTo(gx, Y(v)); ctx.lineTo(gx + gw, Y(v)); ctx.stroke(); T(ctx, String(v), gx - 6, Y(v) + 4, 10, COL.MUTE, 'right'); }
+    for (let r = 2000; r <= 7500; r += 1000) { ctx.beginPath(); ctx.moveTo(X(r), gy); ctx.lineTo(X(r), gy + gh); ctx.stroke(); T(ctx, String(r / 1000) + 'k', X(r), gy + gh + 14, 10, COL.MUTE, 'center'); }
+    ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(200,190,192,.35)'; ctx.lineWidth = 1.2; ctx.beginPath();
+    C.stockCurve.forEach(([r, tq], i) => { const hp = (tq * r) / 5252; i ? ctx.lineTo(X(r), Y(hp)) : ctx.moveTo(X(r), Y(hp)); }); ctx.stroke(); ctx.setLineDash([]);
+    const plot = (curve, key, col, lw, glow) => { ctx.beginPath(); curve.forEach((c, i) => (i ? ctx.lineTo(X(c.rpm), Y(c[key])) : ctx.moveTo(X(c.rpm), Y(c[key])))); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.shadowColor = col; ctx.shadowBlur = glow; ctx.stroke(); ctx.shadowBlur = 0; };
+    if (run) { plot(run.curve, 'tq', '#e9e3e4', 2, 4); plot(run.curve, 'hp', '#ff2a3d', 3, 12); }
+    const cur = S.dyno.cur;
+    if (cur && cur.pts.length) { const p = cur.pts[cur.pts.length - 1]; ctx.strokeStyle = '#ffb020'; ctx.beginPath(); ctx.moveTo(X(p.rpm), gy); ctx.lineTo(X(p.rpm), gy + gh); ctx.stroke(); }
+    const ry = gy + gh + 28;
+    ZD.panel(ctx, 10, ry, w - 20, Math.max(120, h - ry - 70));
+    T(ctx, 'PEAK WHP', 24, ry + 24, 12, COL.MUTE, 'left', 'txt', 700);
+    T(ctx, run ? String(run.peakHp) : '---', 24, ry + 72, 48, '#ffffff', 'left', 'num', 800, run ? 16 : 0);
+    T(ctx, run ? `@ ${run.peakHpRpm.toLocaleString()} RPM` : '', 24, ry + 92, 13, COL.RED, 'left', 'txt', 700);
+    T(ctx, 'PEAK TORQUE', w / 2 + 8, ry + 24, 12, COL.MUTE, 'left', 'txt', 700);
+    T(ctx, run ? `${run.peakTq} LB-FT` : '---', w / 2 + 8, ry + 56, 24, COL.TXT, 'left', 'num', 700);
+    let status = run ? `RUN ${S.dyno.runs.length}${best && best !== run ? ` · BEST ${best.peakHp} WHP` : ''}` : 'NO PULL YET';
+    if (cur && cur.pts.length > 3) status = `PULL IN PROGRESS · GEAR ${cur.gear}`;
+    T(ctx, status, 24, ry + 118, 13, cur ? '#ffb020' : COL.TXT, 'left', 'txt', 700);
+  }
+  function drawTripPortrait() {
+    const { ctx, w, h } = ZD.fit($('#cv-trip')), tr = S.trip, sc = S.scorer;
+    ZD.grid(ctx, w, h, 32, 0.035);
+    const tiles = [
+      ['TRIP TIME', tr.t0 !== null ? tfmt(tr.tLast - tr.t0) : '--'], ['DISTANCE', `${tr.dist.toFixed(1)} MI`],
+      ['MAX SPEED', `${Math.round(tr.maxSpeed)} MPH`], ['MAX RPM', Math.round(tr.maxRpm).toLocaleString()],
+      ['MAX BOOST', tr.maxBoost > -99 ? `${tr.maxBoost.toFixed(1)} PSI` : '--'], ['PEAK G', `${Math.max(tr.peakLat, tr.peakLon).toFixed(2)} g`],
+    ];
+    const tw = (w - 26) / 2, th = 58;
+    tiles.forEach(([l, v], i) => { const x = 10 + (i % 2) * (tw + 6), y = 8 + Math.floor(i / 2) * (th + 6); ZD.panel(ctx, x, y, tw, th, l); T(ctx, v, x + 10, y + 44, 20, COL.TXT, 'left', 'num', 700); });
+    const sy = 8 + 3 * (th + 6);
+    ZD.panel(ctx, 10, sy, w - 20, 118, `SHIFT SCORE · ${S.mode.toUpperCase()} MODE`);
+    T(ctx, sc.total.toLocaleString(), w / 2, sy + 58, 36, '#fff', 'center', 'num', 800, 14);
+    T(ctx, `COMBO ×${sc.bestCombo} · ${sc.M.n} SHIFTS`, w / 2, sy + 82, 12, COL.MUTE, 'center', 'txt', 700);
+    const fy = sy + 128, F = S.fuel;
+    ZD.panel(ctx, 10, fy, w - 20, 78, 'FUEL · TRIP-BASED');
+    if (F) { T(ctx, String(Math.round(F.range)), 22, fy + 48, 28, F.low ? COL.RED : '#fff', 'left', 'num', 800); T(ctx, F.low ? 'MI TO EMPTY · LOW' : 'MI TO EMPTY', 90, fy + 48, 12, COL.MUTE, 'left', 'txt', 700); }
+    const cy = fy + 88; ZD.panel(ctx, 10, cy, w - 20, Math.max(70, h - cy - 70), `COACH · ${S.mode.toUpperCase()}`);
+    let y = cy + 28; for (const tip of coachTips().slice(0, 3)) y = ZD.wrap(ctx, '▸ ' + tip, 20, y, w - 40, 14, 12, COL.TXT) + 4;
+  }
+  function drawHandlingPortrait() {
+    const { ctx, w, h } = ZD.fit($('#cv-handling')), f = S.F || {};
+    ZD.grid(ctx, w, h, 32, 0.035);
+    const lat = f.latG || 0, lon = f.lonG || 0, v = (f.speed || 0) * 0.44704, LIM = C.tractionG || 0.85;
+    const H = (S.hand ||= { trail: [], peakL: 0, peakR: 0, yawF: 0 });
+    const yawExp = v > 3 ? (lat * 9.81 / v) * 57.3 : 0;
+    const yawMeas = S.motion.hasGyro ? S.motion.yaw : yawExp * (1 + 0.08 * Math.sin(performance.now() / 900));
+    H.yawF += (yawMeas - H.yawF) * 0.15; H.yawEF = (H.yawEF || 0) + (yawExp - (H.yawEF || 0)) * 0.15;
+    if (lat < 0) H.peakL = Math.max(H.peakL, -lat); else H.peakR = Math.max(H.peakR, lat);
+    const ax = 16, aw = w - 32, ay = 36, ah = Math.max(140, h * 0.42), cx = ax + aw / 2, base = ay + ah;
+    ZD.panel(ctx, ax - 8, ay - 28, aw + 16, ah + 70, 'TRACTION · CORNERING LOAD');
+    const X = (g) => cx + (g / (LIM * 1.25)) * (aw / 2), Y = (gl) => base - Math.sqrt(Math.max(0, 1 - (gl / (LIM * 1.25)) ** 2)) * ah * 0.92;
+    ctx.strokeStyle = '#ff2a3d'; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let i = -60; i <= 60; i++) { const g = (i / 60) * LIM * 1.25; i === -60 ? ctx.moveTo(X(g), Y(Math.abs(g))) : ctx.lineTo(X(g), Y(Math.abs(g))); } ctx.stroke();
+    H.trail.push(lat); if (H.trail.length > 90) H.trail.shift();
+    const used = Math.min(1.5, Math.hypot(lat, lon) / LIM), mcol = used > 1 ? '#ff2a3d' : used > 0.8 ? '#ffb020' : '#3ee6ff';
+    const mx = X(ZD.clamp(lat, -LIM * 1.25, LIM * 1.25)), my = Y(Math.min(Math.abs(lat), LIM * 1.25));
+    ctx.fillStyle = mcol; ctx.beginPath(); ctx.arc(mx, my, 7, 0, 7); ctx.fill();
+    T(ctx, `GRIP USED ${Math.round(used * 100)}%`, ax + 6, ay + 16, 13, mcol, 'left', 'num', 700);
+    T(ctx, `${Math.abs(lat).toFixed(2)}g`, mx, my - 14, 14, '#fff', 'center', 'num', 700);
+    const by = ay + ah + 54; ZD.panel(ctx, 10, by, w - 20, Math.max(90, h - by - 28), 'G · YAW');
+    T(ctx, `LAT ${lat.toFixed(2)}   LON ${lon.toFixed(2)}`, 24, by + 36, 16, COL.TXT, 'left', 'num', 700);
+    T(ctx, `YAW ${H.yawF.toFixed(1)}°/s   PEAK L ${H.peakL.toFixed(2)} · R ${H.peakR.toFixed(2)}`, 24, by + 62, 13, COL.MUTE, 'left', 'txt', 700);
+  }
+  function drawRunsPortrait() {
+    const { ctx, w, h } = ZD.fit($('#cv-runs')), X = S.ex; if (!X) return;
+    ZD.grid(ctx, w, h, 32, 0.035);
+    const N = { z60: '0-60 MPH', s60130: '60-130 MPH' };
+    ['z60', 's60130'].forEach((k, j) => {
+      const x = 10, y = 8 + j * 118; ZD.panel(ctx, x, y, w - 20, 112, `${N[k]} · TOP 5`);
+      const list = X.cfg.runs[k];
+      if (!list.length) T(ctx, 'No runs yet', x + 12, y + 44, 13, COL.MUTE);
+      list.forEach((r, i) => { T(ctx, `${i + 1}.`, x + 12, y + 36 + i * 16, 13, COL.MUTE, 'left', 'num', 700); T(ctx, `${r.time.toFixed(2)} s`, x + 40, y + 36 + i * 16, 14, i === 0 ? '#fff' : COL.TXT, 'left', 'num', 700); });
+    });
+    const left = X.rotrexLeft();
+    ZD.panel(ctx, 10, 248, w - 20, 70, 'ROTREX SX150 FLUID');
+    T(ctx, left > 0 ? `${Math.round(left).toLocaleString()} mi` : 'DUE NOW', 22, 286, 22, left < 300 ? COL.RED : '#fff', 'left', 'num', 700);
+    const gy = 328, gh = Math.max(100, h - gy - 78);
+    ZD.panel(ctx, 10, gy, w - 20, gh, 'GHOST RUN · 0-60');
+    const ghost = X.cfg.ghost.z60, last = X.lastRun && X.lastRun.kind === 'z60' ? X.lastRun : null;
+    T(ctx, ghost ? `GHOST ${ghost.time.toFixed(2)} s` : 'NO GHOST YET', 22, gy + 36, 13, COL.MUTE, 'left', 'txt', 700);
+    T(ctx, last ? `LAST ${last.time.toFixed(2)} s` : 'Do a 0-60 from a stop', 22, gy + 58, 13, last ? COL.RED : COL.MUTE, 'left', 'txt', 700);
+  }
+
   // ---------------- power-off summary ----------------
   function showPowerOff() { if (!$('#poweroff').classList.contains('hidden')) return; S.log.stop({ miles: +S.trip.dist.toFixed(1), score: S.scorer.total, mode: S.mode }); $('#poweroff').classList.remove('hidden'); if (S.ex) S.ex.idleEndDrive(); S.offT = performance.now(); S.offTips = coachTips(); recordTrip(); }
   function drawPowerOff(now) {
@@ -10352,6 +10650,14 @@ var qrcode = function() {
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.scr === name));
     document.querySelectorAll('.scr').forEach((s) => s.classList.toggle('on', s.id === 'scr-' + name));
   }
+  ZD.portrait.sync();
+  ZD.portrait.lock(ZD.portrait.pref());
+  addEventListener('resize', () => ZD.portrait.sync());
+  addEventListener('orientationchange', () => ZD.portrait.sync());
+  const toggleOrient = () => ZD.portrait.set(ZD.portrait.pref() === 'portrait' ? 'landscape' : 'portrait');
+  $('#btnOrient') && $('#btnOrient').addEventListener('click', toggleOrient);
+  $('#tglOrient') && $('#tglOrient').addEventListener('click', toggleOrient);
+  $('#btnUsePortrait') && $('#btnUsePortrait').addEventListener('click', () => ZD.portrait.set('portrait'));
   document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => setScreen(b.dataset.scr)));
   document.querySelectorAll('#partChips button').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.part; S.partsOn[k] = !S.partsOn[k]; b.classList.toggle('on', S.partsOn[k]); }));
   $('#btnDyno').addEventListener('click', () => {
@@ -10448,7 +10754,7 @@ var qrcode = function() {
   $('#btnDemo').addEventListener('click', () => { phoneFullscreen(); startDemo(); });
   // small "tap for fullscreen" button in the header whenever fullscreen isn't active (and the browser supports it)
   function syncFsBtn() { const can = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen), fs = !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches; $('#btnFs').classList.toggle('hidden', !can || fs); }
-  $('#btnFs').addEventListener('click', () => { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; const el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen && el.webkitRequestFullscreen(); if (p && p.then) p.then(() => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } catch (e) {} });
+  $('#btnFs').addEventListener('click', () => { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; const el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen && el.webkitRequestFullscreen(); if (p && p.then) p.then(() => { try { ZD.portrait.lock(ZD.portrait.pref()); } catch (e) {} }).catch(() => {}); } catch (e) {} });
   document.addEventListener('fullscreenchange', syncFsBtn); document.addEventListener('webkitfullscreenchange', syncFsBtn); syncFsBtn();
   // phones: go fullscreen + lock landscape on the START DEMO tap (needs a user gesture; silently ignored where unsupported)
   /* Installed app (display-mode standalone or fullscreen) is already full screen.
@@ -10459,7 +10765,7 @@ var qrcode = function() {
   const fsMode = () => matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
   addEventListener('pointerdown', () => { if (!FS.want || document.fullscreenElement || document.webkitFullscreenElement || !fsMode()) return; if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) { FS.want = false; return; } FS.want = false; try { const el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : null; if (p) p.catch(() => { FS.want = true; }); } catch (e) {} }, true);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') FS.want = true; });
-  function phoneFullscreen() { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; if (!matchMedia('(pointer: coarse)').matches || document.fullscreenElement) return; const el = document.documentElement; const p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : null; if (p) p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch (e) {} }
+  function phoneFullscreen() { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; if (!matchMedia('(pointer: coarse)').matches || document.fullscreenElement) return; const el = document.documentElement; const p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : null; if (p) p.then(() => ZD.portrait.lock(document.body.classList.contains('kidon') ? 'landscape' : ZD.portrait.pref())).catch(() => {}); } catch (e) {} }
   // performance toggles
   function renderPerf() { $('#tglLow').textContent = `LOW DETAIL: ${ZD.perf.low ? 'ON' : 'OFF'}`; $('#tglLow').classList.toggle('on', ZD.perf.low); $('#tglFps').textContent = `FPS COUNTER: ${ZD.perf.fps ? 'ON' : 'OFF'}`; $('#tglFps').classList.toggle('on', ZD.perf.fps); $('#fps').classList.toggle('hidden', !ZD.perf.fps); }
   $('#tglLow').addEventListener('click', () => { ZD.perf.set('low', !ZD.perf.low); renderPerf(); });
@@ -10479,6 +10785,7 @@ var qrcode = function() {
     if (ZD.perf.fps) { FPS.n++; if (now - FPS.t0 >= 500) { const fps = (FPS.n * 1000) / (now - FPS.t0); FPS.el.textContent = `${fps.toFixed(0)} FPS${ZD.perf.low ? ' · LOW' : ''} · ${Math.round(ZD.perf.dpr(3) * 100) / 100}×`; FPS.el.classList.toggle('slow', fps < 40); FPS.n = 0; FPS.t0 = now; } }
     if (S.src && S.src.label === 'OBD' && S.frameAt && now - S.frameAt > 5000 && S.trip.maxRpm >= 400 && $('#poweroff').classList.contains('hidden')) showPowerOff(); // no OBD data for 5 s after a real drive: end it once (newTrip after the tap can't end again)
     { const on = !!(S.seen && ["lam1", "lam2", "stft1", "ltft1", "stft2", "ltft2", "cat1", "cat2", "pedalD", "pedalE", "relThr", "cmdThr", "thrB", "maf", "baro", "absLoad", "cmdLam", "purge", "evapVp", "runTime", "distClr", "timeClr", "warmups", "distMil", "timeMil", "fuelType", "o2s"].some((k) => S.seen.has(k))), te = $('#tabEngine'); if (te.style.display !== (on ? '' : 'none')) te.style.display = on ? '' : 'none'; } if (S.screen === 'codes' && now - (S.ecuT || 0) > 500) { S.ecuT = now; renderEcuInfo(); } // ENGINE tab only with OBD+ data
+    ZD.portrait.sync();
     if (document.body.classList.contains('kidon')) { requestAnimationFrame(loop); return; } // Passenger Mode is showing: keep data/state running, skip drawing Dad's screens
     if (SP.on) drawSplash(now);
     if (!$('#poweroff').classList.contains('hidden')) drawPowerOff(now);
