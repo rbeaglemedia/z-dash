@@ -1,0 +1,7 @@
+Portrait framing verification
+sha d9842bb9029ba55b4ecaac30e1a9eabd6085c332
+smoke PASS
+fly3 DONE fail=1; fly3gtatest and fly3wings passed on rerun; fly3pull #kTilt timeout persists
+bench paired_ratio_median 1.04
+w1equiv nosw ALL 12 RUNS IDENTICAL
+jr wantedsmoke w1equiv_jr l4tune heatfix l4traffic exit 0
