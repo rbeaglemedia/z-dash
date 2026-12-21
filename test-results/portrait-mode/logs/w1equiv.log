@@ -1,0 +1,14 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: ZDKID is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:62)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at runAll (/agent/repos/z-dash-tools/tests/jr/w1equiv.js:8:25)
+    at async /agent/repos/z-dash-tools/tests/jr/w1equiv.js:21:14 {
+  log: []
+}
+
+Node.js v22.24.0

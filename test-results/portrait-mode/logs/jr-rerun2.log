@@ -1,0 +1,58 @@
+=== reopentest branch
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#btnKStart')
+
+    at /agent/repos/z-dash-tools/tests/jr/reopentest.js:26:11 {
+  log: [ "  - waiting for locator('#btnKStart')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+reopentest_branch 1
+=== reopentest main
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#btnKStart')
+
+    at /agent/repos/z-dash-tools/tests/jr/reopentest.js:26:11 {
+  log: [ "  - waiting for locator('#btnKStart')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+reopentest_main 1
+=== creditstest branch
+{"rowVisible":true,"txt":"✕\nCREDITS\n\n3D car model: \"NISSAN_370Z_IMPROVED\" by WolfGames36 (Sketchfab)\nsketchfab.com/3d-models/nissan-370z-improved-7e0340261fea49318b55297f974a8200\n\nBased on the original \"Nissan 370z\" by hasancarspro454 (Sketchfab)\nsketchfab.com/3d-models/nissan-370z-63882e8fafd8408a92cc9fde76ef3ffe\n\nBoth licensed CC BY 4.0: creativecommons.org/licenses/by/4.0/\nModel recolored/modified for Z-DASH. No endorsement by the authors implied.\n\nTraffic & police cars: \"Car Kit\" by Kenney (kenney.nl), CC0 1.0. Tinted for Z-DASH.\n\nFonts: Orbitron and Rajdhani, SIL Open Font License 1.1.\n\nRims, tires, city, signs and effects are made in code by Z-DASH.","cardOpen":true,"cardText":true,"links":true,"cardClosed":true,"rim":"stock","stockRimLoads":true,"navW":false,"navR":false,"factoryShown":false,"noNissanStock":true,"rimAfter":"stock","stillStock":true,"noErrors":true}
+ERRORS []
+FAILS factoryShown
+creditstest_branch 1
+=== creditstest main
+{"rowVisible":true,"txt":"✕\nCREDITS\n\n3D car model: \"NISSAN_370Z_IMPROVED\" by WolfGames36 (Sketchfab)\nsketchfab.com/3d-models/nissan-370z-improved-7e0340261fea49318b55297f974a8200\n\nBased on the original \"Nissan 370z\" by hasancarspro454 (Sketchfab)\nsketchfab.com/3d-models/nissan-370z-63882e8fafd8408a92cc9fde76ef3ffe\n\nBoth licensed CC BY 4.0: creativecommons.org/licenses/by/4.0/\nModel recolored/modified for Z-DASH. No endorsement by the authors implied.\n\nTraffic & police cars: \"Car Kit\" by Kenney (kenney.nl), CC0 1.0. Tinted for Z-DASH.\n\nFonts: Orbitron and Rajdhani, SIL Open Font License 1.1.\n\nRims, tires, city, signs and effects are made in code by Z-DASH.","cardOpen":true,"cardText":true,"links":true,"cardClosed":true,"rim":"stock","stockRimLoads":true,"navW":false,"navR":false,"factoryShown":false,"noNissanStock":true,"rimAfter":"stock","stillStock":true,"noErrors":true}
+ERRORS []
+FAILS factoryShown
+creditstest_main 1
+=== w1equiv branch vs main
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: ZDKID is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:1:62)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at runAll (/agent/repos/z-dash-tools/tests/jr/w1equiv.js:8:25)
+    at async /agent/repos/z-dash-tools/tests/jr/w1equiv.js:21:14 {
+  log: []
+}
+
+Node.js v22.24.0
+w1equiv 1

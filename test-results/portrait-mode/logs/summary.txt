@@ -1,0 +1,11 @@
+Portrait mode verification
+code commit before artifacts: 32f912279f8c38c4ba72edc7a8b52e97ae430c60
+smoke: SMOKE PASS
+fly3: DONE fail=1
+fly3pull rerun branch+main: both exit 1, missing #kTilt (pre-existing)
+bench paired_ratio_median 0.99
+w1equiv official: SW reload race on this VM
+w1equiv serviceWorkers blocked: ALL 12 RUNS IDENTICAL
+jr: wantedsmoke 0, w1equiv_jr 0, l4tunetest 0, heatfixtest 0, l4traffictest 0
+jr pre-existing fails: reopentest (branch+main #btnKStart), creditstest (branch+main factoryShown)
+jr passcode-gated not run: ZD_TEST_PASSCODE unset

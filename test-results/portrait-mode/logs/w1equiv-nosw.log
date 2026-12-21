@@ -1,0 +1,88 @@
+{
+ "touch1": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=71.025 td=2",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch2": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.811667 td=6",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch3": {
+  "ok": true,
+  "steps": 28,
+  "end": "end:boxed t=10.633333 td=0",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch4": {
+  "ok": true,
+  "steps": 132,
+  "end": "end:boxed t=62.045833 td=1",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch5": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.129167 td=8",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch6": {
+  "ok": true,
+  "steps": 45,
+  "end": "end:boxed t=19.183333 td=0",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt1": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.465 td=6",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt2": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.92 td=6",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt3": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=68.403333 td=11",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt4": {
+  "ok": true,
+  "steps": 30,
+  "end": "end:boxed t=11.2625 td=1",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt5": {
+  "ok": true,
+  "steps": 26,
+  "end": "end:boxed t=9.883333 td=0",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt6": {
+  "ok": true,
+  "steps": 26,
+  "end": "end:boxed t=9.6 td=0",
+  "verB": 1,
+  "firstDiff": null
+ }
+}
+errors []
+ALL 12 RUNS IDENTICAL
