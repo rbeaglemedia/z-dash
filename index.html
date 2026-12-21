@@ -50,8 +50,10 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--txt); font-
 .big.ghost { background: transparent; }
 .big:disabled { opacity: .45; }
 #splash { position: fixed; inset: 0; background: #000; z-index: 50; transition: opacity .6s; } .neonz { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); width: 46px; height: 46px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: rgba(0,0,0,.6); border: 1px solid #ff2a3d; border-radius: 6px; color: #ff2a8a; border-color: #ff2a8a; cursor: pointer; box-shadow: 0 0 10px rgba(255,42,138,.5), inset 0 0 8px rgba(255,42,138,.25); animation: neonzhue 9s linear infinite; will-change: filter; } @keyframes neonzhue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .neonz { animation: none; } } .neonz b { font: 900 26px/1 'Orbitron', sans-serif; text-shadow: 0 0 6px #ff2a8a, 0 0 14px #ff2a8a; }
-#hdr { padding-right: 92px; }
-#btnNeonZ.neonz { position: fixed; z-index: 200; top: 4px; right: 8px; width: 76px; height: 46px; pointer-events: auto; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#hdr { padding-right: 10px; }
+html.kidz-on #hdr { padding-right: 92px; }
+#btnNeonZ.neonz { position: fixed; z-index: 200; top: 4px; right: 8px; width: 76px; height: 46px; pointer-events: auto; text-decoration: none; display: none; flex-direction: column; align-items: center; justify-content: center; }
+html.kidz-on #btnNeonZ.neonz { display: flex; }
 #btnNeonZ.neonz small { display: block; font: 800 9px/1 'Orbitron', sans-serif; letter-spacing: .6px; color: #fff; text-shadow: 0 0 6px #ff2a8a; }
 body.kidon #btnNeonZ { display: none !important; }
 #splash.gone { opacity: 0; pointer-events: none; }
@@ -205,15 +207,29 @@ body.kidon .rotate .usebtn { display: none !important; }
 #btnOrient.on { color: #fff; border-color: var(--red); }
 /* ---- portrait driver layout (opt-in; landscape HUD stays unchanged) ---- */
 body.zd-portrait #app { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
-body.zd-portrait #hdr { height: auto; min-height: 44px; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 88px 6px 8px; }
-body.zd-portrait .brand { min-width: 0; }
-body.zd-portrait #tabs { order: 5; flex: 1 0 100%; width: 100%; gap: 4px; padding: 2px 0 4px; flex-wrap: wrap; overflow: visible; white-space: normal; }
-body.zd-portrait #tabs button { min-height: 40px; flex: 1 1 18%; font-size: 12px; letter-spacing: .6px; padding: 8px 6px; border-color: #2a0b10; }
-body.zd-portrait .right { min-width: 0; gap: 6px; margin-left: auto; }
-body.zd-portrait #btnOrient, body.zd-portrait #btnLayout, body.zd-portrait #btnFs { min-height: 40px; padding: 8px 10px; font-size: 12px; }
-body.zd-portrait #btnSettings { font-size: 22px; min-width: 40px; min-height: 40px; }
+body.zd-portrait #hdr { height: 46px; min-height: 46px; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 0 8px; padding-right: 8px; }
+body.zd-portrait .brand { min-width: 0; gap: 6px; align-items: center; }
+body.zd-portrait .name, body.zd-portrait .sub { display: none; }
+body.zd-portrait #tabs { display: none; }
+body.zd-portrait #scrPick { display: inline-flex; }
+body.zd-portrait .right { display: contents; }
+body.zd-portrait #srcChip { order: 2; }
+body.zd-portrait .chip b, body.zd-portrait #btnLayout { display: none; }
+body.zd-portrait #btnOrient { order: 4; margin-left: auto; }
+body.zd-portrait #btnFs { order: 5; }
+body.zd-portrait #btnSettings { order: 6; }
+body.zd-portrait #btnOrient, body.zd-portrait #btnFs, body.zd-portrait #btnSettings { width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0; }
+body.zd-portrait #btnOrient { width: auto; min-width: 48px; padding: 0 8px; }
+body.zd-portrait #btnSettings { font-size: 20px; }
 body.zd-portrait .modebtn { left: 10px; right: 10px; width: auto; bottom: auto; display: flex; }
-body.zd-portrait .modebtn button { flex: 1; min-height: 48px; font-size: 16px; letter-spacing: 3px; padding: 10px 12px; }
+body.zd-portrait .modebtn button { flex: 1; min-height: 40px; font-size: 14px; letter-spacing: 2px; padding: 8px 10px; }
+#scrPick { display: none; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border: 1px solid #3a1a1e; background: rgba(255,42,61,.08); color: #fff; font: 800 12px 'Orbitron', sans-serif; letter-spacing: 1px; cursor: pointer; }
+#scrMenu { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.72); }
+body.zd-portrait.scr-open #scrMenu { display: flex; align-items: flex-start; justify-content: center; padding: calc(env(safe-area-inset-top) + 54px) 12px 12px; }
+#scrMenu .sheet { width: min(420px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border: 1px solid #ff2a3d; background: #0a0506; box-shadow: 0 0 24px rgba(255,42,61,.35); }
+#scrMenu button { min-height: 48px; font: 800 13px 'Orbitron', sans-serif; letter-spacing: 1px; color: #e9e3e4; background: rgba(255,42,61,.06); border: 1px solid #3a1a1e; cursor: pointer; }
+#scrMenu button.on { color: #fff; border-color: #ff2a3d; box-shadow: 0 0 10px rgba(255,42,61,.35) inset; }
+#scrMenu button[hidden] { display: none; }
 body.zd-portrait .chips { left: 8px; right: 8px; bottom: max(10px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
 body.zd-portrait .chips button { min-height: 40px; font-size: 12px; padding: 8px 10px; }
 body.zd-portrait .big { left: 12px; right: 12px; width: auto; min-height: 48px; }
@@ -734,7 +750,8 @@ body:not(.kidon) #kFpsRow { display: none; }
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Z-DASH">
 <meta name="application-name" content="Z-DASH">
-<script>window.ZD_BUILD = '1797841103-world42';
+<script>try{var _kz=new URLSearchParams(location.search);if(_kz.get('kidz')==='1'||localStorage.getItem('zdash.kidzBtn')==='1')document.documentElement.classList.add('kidz-on');}catch(e){}</script>
+<script>window.ZD_BUILD = '1797881181-world42';
 /* offline: the service worker caches the app so it runs with no internet after one online visit. Pages load network-first,
    so a new deploy shows straight away. If a newer build takes over while this page is open: reload once by itself when
    nothing is in progress, otherwise show a small "Update ready" button. */
@@ -772,6 +789,7 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
       <span class="zlogo">Z</span>
       <span class="name">Z-DASH</span>
       <span class="sub">40TH ANNIV · S/C</span>
+      <button type="button" id="scrPick" aria-haspopup="true" aria-expanded="false">DRIVE ▾</button>
     </div>
     <nav id="tabs">
       <button data-scr="drive" class="on">DRIVE</button>
@@ -948,6 +966,13 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
   </div>
 </div>
 <div id="rotate" class="rotate"><div>↻<br>ROTATE YOUR PHONE TO LANDSCAPE</div><button type="button" id="btnUsePortrait" class="usebtn">USE PORTRAIT MODE</button></div>
+<div id="scrMenu" hidden><div class="sheet" role="menu">
+  <button type="button" data-scr="drive">DRIVE</button><button type="button" data-scr="gauges">GAUGES</button>
+  <button type="button" data-scr="engine" id="menuEngine" hidden>ENGINE</button><button type="button" data-scr="car">CAR</button>
+  <button type="button" data-scr="dyno">DYNO</button><button type="button" data-scr="trip">TRIP</button>
+  <button type="button" data-scr="handling">HANDLING</button><button type="button" data-scr="runs">RUNS</button>
+  <button type="button" data-scr="codes">CODES</button>
+</div></div>
 <div id="layoutEd" class="overlay hidden">
   <div class="ledit">
     <h3>DRIVE SCREEN LAYOUT <span class="mute">· the car and grid always stay · saved on this phone</span></h3>
@@ -10002,7 +10027,7 @@ var qrcode = function() {
     const rpm = f.rpm || 0, shiftNow = rpm >= SLc.shift && (f.throttle || 0) > 15 && f.clutch !== true, flash = shiftNow && Math.floor(performance.now() / 80) % 2; S.cue = { gear: gNow, top: topGear, shiftNow, label: !topGear };
     const cp = viewCaps(), L = portraitLayoutView(cp), has = (k) => !cp || cp.has(k);
     const accent = S.mode === 'cruise' ? '#3ee6ff' : '#ff2a3d';
-    const pad = 10, tachH = L.tach ? 44 : 6;
+    const pad = 10, tachH = L.tach ? 40 : 6;
     if (L.tach) {
       const x0 = pad, x1 = w - pad, y0 = 8, bh = 26, maxR = 8000, n = 64, segW = (x1 - x0) / n;
       for (let i = 0; i < n; i++) {
@@ -10019,24 +10044,30 @@ var qrcode = function() {
       S.edgeOn = shiftNow && flash; S.edgeMode = S.mode;
       for (let k = 0; k <= 8; k++) T(ctx, String(k), x0 + (k / 8) * (x1 - x0), y0 + bh + 12, 10, k >= 8 ? COL.RED : COL.MUTE, 'center');
     } else S.edgeOn = false;
-    const heroY = tachH + 10, heroH = ZD.clamp(h * 0.32, 168, 280), sideW = ZD.clamp(w * 0.28, 96, 150);
     const gear = f.gear === 0 ? 'N' : f.gear >= 1 ? String(f.gear) : S.scorer.gear && f.clutch !== true ? String(S.scorer.gear) : '–';
+    const modeH = L.mode ? 42 : 6;
+    const tileGuess = 2, thFix = 62, tilesBlock = tileGuess * thFix + 6;
+    const heroY = tachH + 4, heroH = Math.max(210, h - heroY - modeH - tilesBlock - 22);
+    if (!drawChase(ctx, w, h, f, dt, { x: 0, y: heroY, w: w, h: Math.max(160, heroH - 74) })) { /* grid already drawn */ }
     if (L.speed) {
-      ZD.panel(ctx, pad, heroY, sideW, heroH); T(ctx, 'SPEED', pad + 10, heroY + 18, 11, COL.MUTE, 'left', 'txt', 700);
-      T(ctx, ZD.fmt(f.speed, 0), pad + sideW / 2, heroY + heroH * 0.62, Math.min(78, sideW * 0.62), '#ffffff', 'center', 'num', 800, 14);
-      T(ctx, 'MPH', pad + sideW - 10, heroY + heroH - 12, 12, COL.MUTE, 'right', 'txt', 700);
+      T(ctx, 'SPEED', pad + 2, heroY + 16, 10, COL.MUTE, 'left', 'txt', 700);
+      T(ctx, ZD.fmt(f.speed, 0), pad + 2, heroY + 62, 52, '#ffffff', 'left', 'num', 800, 12);
+      T(ctx, 'MPH', pad + 2, heroY + 78, 11, COL.MUTE, 'left', 'txt', 700);
+    }
+    if (L.rpm !== false) {
+      const hot = rpm >= SLc.start, rc = shiftNow ? (flash ? '#ffffff' : accent) : rpm >= SLc.start ? (S.mode === 'cruise' ? '#3ee6ff' : '#ffb020') : '#ffffff';
+      T(ctx, 'RPM', w - pad - 2, heroY + 16, 10, COL.MUTE, 'right', 'txt', 700);
+      T(ctx, String(Math.round(rpm / 10) * 10), w - pad - 2, heroY + 62, 44, rc, 'right', 'num', 800, hot ? 12 : 8);
     }
     if (L.gear) {
-      const gx = w - pad - sideW; S.gearRect = [gx, heroY, sideW, heroH];
-      ctx.save(); ctx.strokeStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 12; ctx.lineWidth = 2; ctx.strokeRect(gx, heroY, sideW, heroH); ctx.fillStyle = S.mode === 'cruise' ? 'rgba(62,230,255,.06)' : 'rgba(255,42,61,.08)'; ctx.fillRect(gx, heroY, sideW, heroH); ctx.restore();
-      T(ctx, 'GEAR', gx + 10, heroY + 18, 11, COL.MUTE, 'left', 'txt', 700);
-      T(ctx, gear, gx + sideW / 2, heroY + heroH * 0.68, Math.min(96, sideW * 0.78), '#ffffff', 'center', 'num', 800, 20);
+      const gy = heroY + heroH - 70; S.gearRect = [pad, gy, 64, 66];
+      T(ctx, 'GEAR', pad + 2, gy, 10, COL.MUTE, 'left', 'txt', 700);
+      ctx.save(); ctx.strokeStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 10; ctx.lineWidth = 1.5; ctx.strokeRect(pad, gy + 4, 54, 56); ctx.restore();
+      T(ctx, gear, pad + 27, gy + 46, 36, '#ffffff', 'center', 'num', 800, 14);
     }
-    const carX = pad + (L.speed ? sideW + 6 : 0), carW = w - carX - pad - (L.gear ? sideW + 6 : 0);
-    if (!drawChase(ctx, w, h, f, dt, { x: carX, y: heroY, w: Math.max(40, carW), h: heroH })) { /* grid already drawn */ }
-    const modeH = L.mode ? 56 : 8, modeY = heroY + heroH + 8;
+    const modeY = heroY + heroH + 6;
     const mb = $('#modeBtn'); if (mb) { mb.style.top = modeY + 'px'; mb.style.bottom = 'auto'; }
-    const tileTop = modeY + modeH + 6, tileBot = h - 8, tileH = Math.max(72, tileBot - tileTop);
+    const tileTop = modeY + modeH + 6, tileBot = h - 8, tileH = Math.max(56, tileBot - tileTop);
     const tiles = [];
     const tempsOn = !!L.temps, race = S.mode === 'race';
     if (race) {
@@ -10058,12 +10089,12 @@ var qrcode = function() {
       if (!race && tempsOn && has('coolant') && !tiles.includes('coolant')) tiles.push('coolant');
     }
     const cols = tiles.length <= 2 ? Math.max(1, tiles.length) : 2, rows = Math.ceil(Math.max(1, tiles.length) / cols);
-    const tw = (w - pad * 2 - 8 * (cols - 1)) / cols, th = Math.max(68, (tileH - 8 * (rows - 1)) / rows);
+    const tw = (w - pad * 2 - 8 * (cols - 1)) / cols, th = Math.min(68, Math.max(56, (tileH - 6 * (rows - 1)) / rows));
     const sc = S.scorer;
     tiles.forEach((k, i) => {
       const c = i % cols, r = Math.floor(i / cols), x = pad + c * (tw + 8), y = tileTop + r * (th + 8);
       ZD.panel(ctx, x, y, tw, th);
-      const big = Math.min(36, th * 0.42), midY = y + th * 0.62;
+      const big = Math.min(28, th * 0.40), midY = y + th * 0.64;
       if (k === 'boost') { const b = f.boost, pos = b != null && b > 0.5; T(ctx, 'BOOST', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, b != null ? ((b >= 0 ? '+' : '') + b.toFixed(1)) : '--', x + tw / 2, midY, big, pos ? '#ff2a3d' : '#fff', 'center', 'num', 800, pos ? 10 : 0); T(ctx, 'PSI', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
       else if (k === 'coolant') { const v = f.coolant, hot = v != null && v > 225; T(ctx, 'COOLANT', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(v, 0), x + tw / 2, midY, big, hot ? '#ff2a3d' : '#fff', 'center', 'num', 800, hot ? 10 : 0); T(ctx, '°F', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
       else if (k === 'oil') { const v = f.oil, hot = v != null && v > 260; T(ctx, 'OIL', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(v, 0), x + tw / 2, midY, big, hot ? '#ff2a3d' : '#fff', 'center', 'num', 800, hot ? 10 : 0); T(ctx, '°F', x + tw - 10, y + th - 10, 11, COL.MUTE, 'right', 'txt', 700); }
@@ -10648,7 +10679,12 @@ var qrcode = function() {
   function setScreen(name) {
     S.screen = name;
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.scr === name));
+    document.querySelectorAll('#scrMenu button').forEach((b) => b.classList.toggle('on', b.dataset.scr === name));
     document.querySelectorAll('.scr').forEach((s) => s.classList.toggle('on', s.id === 'scr-' + name));
+    const pick = $('#scrPick'); if (pick) pick.textContent = String(name || 'drive').toUpperCase() + ' ▾';
+    document.body.classList.remove('scr-open');
+    const menu = $('#scrMenu'); if (menu) { menu.hidden = true; const pk = $('#scrPick'); if (pk) pk.setAttribute('aria-expanded', 'false'); }
+    const eng = $('#tabEngine'), menuEng = $('#menuEngine'); if (menuEng && eng) menuEng.hidden = eng.style.display === 'none';
   }
   ZD.portrait.sync();
   ZD.portrait.lock(ZD.portrait.pref());
@@ -10658,7 +10694,14 @@ var qrcode = function() {
   $('#btnOrient') && $('#btnOrient').addEventListener('click', toggleOrient);
   $('#tglOrient') && $('#tglOrient').addEventListener('click', toggleOrient);
   $('#btnUsePortrait') && $('#btnUsePortrait').addEventListener('click', () => ZD.portrait.set('portrait'));
-  document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => setScreen(b.dataset.scr)));
+  $('#scrPick') && $('#scrPick').addEventListener('click', () => {
+    const menu = $('#scrMenu'); if (!menu) return;
+    const open = menu.hidden; menu.hidden = !open; document.body.classList.toggle('scr-open', open);
+    $('#scrPick').setAttribute('aria-expanded', open ? 'true' : 'false');
+    const eng = $('#tabEngine'), menuEng = $('#menuEngine'); if (menuEng && eng) menuEng.hidden = eng.style.display === 'none';
+  });
+  $('#scrMenu') && $('#scrMenu').addEventListener('click', (e) => { if (e.target === $('#scrMenu')) { $('#scrMenu').hidden = true; document.body.classList.remove('scr-open'); } });
+  document.querySelectorAll('#tabs button, #scrMenu button').forEach((b) => b.addEventListener('click', () => setScreen(b.dataset.scr)));
   document.querySelectorAll('#partChips button').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.part; S.partsOn[k] = !S.partsOn[k]; b.classList.toggle('on', S.partsOn[k]); }));
   $('#btnDyno').addEventListener('click', () => {
     if (S.src && S.src.requestDynoPull) { S.src.requestDynoPull(); $('#btnDyno').disabled = true; setTimeout(() => ($('#btnDyno').disabled = false), 25000); }
