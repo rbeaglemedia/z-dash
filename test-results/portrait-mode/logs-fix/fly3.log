@@ -1,0 +1,627 @@
+=== fly3approach
+{"approach": [{"careful": {"landed_soft": false, "kmh": 19, "bounces": 0, "bumps": 0, "msg": "ROUGH LANDING!"}}, {"too_fast": {"landed_soft": true, "kmh": 172.4, "bounces": 0, "bumps": 0, "msg": "TOUCHDOWN"}}], "errors": []}
+exit 0
+=== fly3center
+{"turn": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "climb": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "dive": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "barrel_roll": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "stall_flip": {"max_off_centre_pct": 0, "cam_roll": 0}, "runway": {"max_off_centre_pct": 0.0, "cam_roll": 0}, "PASS_centred": true, "errors": []}
+exit 0
+=== fly3closed
+{"pull_0.5s": {"open": {"dpitch_deg": 54.7, "min_pitch_deg": -33.6, "q_degps": 150.7}, "closed": {"dpitch_deg": 49.9, "min_pitch_deg": -33.6, "q_degps": 120.6}}, "push_0.5s": {"open": {"dpitch_deg": -12.8, "min_pitch_deg": -12.8, "q_degps": -37.1}, "closed": {"dpitch_deg": -12.8, "min_pitch_deg": -12.8, "q_degps": -37.2}}, "push_4s": {"open": {"dpitch_deg": -89, "min_pitch_deg": -89, "q_degps": 0}, "closed": {"dpitch_deg": -89, "min_pitch_deg": -89, "q_degps": 0}}, "skip": {"hops": [1.078], "skims": 2, "wreck": false, "ground": true, "end_kmh": 90, "reset_happened": false}, "ground_steer": {"5deg": {"old_91a89dd_degps": 5.7, "now_degps": 20.6, "mult": 3.61}, "10deg": {"old_91a89dd_degps": 11.5, "now_degps": 42, "mult": 3.65}, "14deg": {"old_91a89dd_degps": 16, "now_degps": 55.7, "mult": 3.48}, "28deg": {"old_91a89dd_degps": 32.1, "now_degps": 55.7, "mult": 1.74}}, "pause_buttons": ["RESUME", "HOME / MAIN MENU"], "errors": []}
+{"pitch_same": true, "closed_dives_90": true, "skip_decreasing": true, "ground_steer_faster": true, "home_exit": false, "no_errors": true}
+FAIL
+exit 0
+=== fly3facing
+{"runway": {"red": 16, "white": 1}, "flight": {"red": 15, "white": 3}, "flight_turned": {"red": 17, "white": 2}, "old_yawPI_front": {"red": 0, "white": 6}, "PASS_rear_faces_camera": true}
+exit 0
+=== fly3glide
+{"slow_launch": {"liftoff_kmh": 180, "max_alt_m": 0.9, "secs_until_back_on_ground": 2.5, "popups": ["FLY!", "PULL UP!", "TOO SLOW!", "TOUCHDOWN"], "bounces": 0, "bumps": 0}, "fast_launch_glide": {"open_to_liftoff_s": 0.7, "liftoff_kmh": 397, "glide_secs": 105.5, "max_alt_m": 58, "end_kmh": 230, "came_down": true}, "level_full_throttle_10s": {"dv_kmh": 81, "dy_m": -126.0, "PASS_cannot_sustain": true}, "dive_then_climb": {"dive_dv_kmh": 59, "dive_dy_m": -54, "climb_dv_kmh": -103, "climb_dy_m": 84, "climb_vs_gain": 57.0, "PASS": true}, "bank_cost_4s": {"dv_kmh": -2, "dy_m": -49.5}, "level_cost_4s": {"dv_kmh": 17, "dy_m": -24.4}, "errors": []}
+exit 0
+=== fly3gtatest
+{"takeoff_s": 3.33, "turn": {"deg_per_s": 17.3, "bank_deg": 57, "cam_roll": 0, "alt_change": -2.8}, "barrel_roll": {"started": false, "max_bank_deg": 0, "completed": 0, "end_bank_deg": 0, "alt_change": -24.2, "cam_roll": 0}, "roll_key_C": false, "stall_flip": {"flip_after_s": null, "min_pitch_deg": -5, "flips": null, "recovered": false, "alt_at_recovery": 281, "v_at_recovery": 40.5, "ground": false}, "fast_climb_no_flip": true, "sim_vs_wall_note": "times are SIM seconds", "errors": [], "fps": 30}
+exit 0
+=== fly3mom
+9, "pitch_limit": 75, "inverted": false, "barrel_rolls": 0}, "nos_tiers": [{"tier": "STOCK", "taps": 3, "full_bottle_hold_s": 4.03, "refill_empty_to_full_s": 16.7}, {"tier": "BIG", "taps": 6, "full_bottle_hold_s": 10.73, "refill_empty_to_full_s": 16.7}, {"tier": "RACE", "taps": 9, "full_bottle_hold_s": 23.9, "refill_empty_to_full_s": 16.7}, {"tier": "LEGEND", "taps": 12, "full_bottle_hold_s": 62.2, "refill_empty_to_full_s": 16.7}], "nos_tap_burn_s": 1.1, "near_sustain": {"sink_mps": -3.05, "kmh": 234}, "near_sustain_level": {"kmh_after_30s": 234, "alt_change": 28}, "level_energy": {"E0": 4508, "E20": 4231, "kmh": 198, "y": 278}, "lag": {"pitch_at_0_6s": 18.4, "path_at_0_6s": 12.3, "max_aoa_deg": 7.3, "path_peak_s": 1.1}, "slide": {"max_slip_deg": 40, "slip_under2deg_after_release_s": 6.53}, "crash": {"wreck": false, "card": false, "sink": 80.5, "slide_end_kmh": 196, "fx": 0}, "medium": {"rough": 0, "wreck": false, "sink": 1.5, "land_kmh": 136, "after_kmh": 124, "min_pitch_after": -5.8}, "butter": {"landed": true, "butter": false, "kmh": 50.4, "sink": 0.35, "rough": 0, "bumps": 0, "wreck": false, "stopped": true}, "approach": {"landed": true, "butter": false, "kmh": 50.4, "sink": 0.35, "rough": 0, "bumps": 0, "wreck": false}, "drop4_closed": {"rough": 1, "bumps": 0, "wreck": false, "sink": 11.8}, "drop4_open": {"butter": false, "rough": 0, "wreck": false, "sink": 0.35}, "mediocre": {"rough": 0, "bumps": 0, "wreck": false, "sink": 2.2, "pitch": 0}, "steep": {"wreck": false, "sink": 75.7}, "inverted": {"wreck": false}, "fast_shallow": {"kmh": 207, "sink": 2.15, "rough": 0, "wreck": false, "butter": false}, "closed": {"kmh": 351, "ground": true}, "errors": []}
+{"liftoff_no_jump": true, "slow_hop_settles": false, "path_lags_nose": true, "slide_in_turn": true, "crash_hard_hit_no_reset": true, "medium_rough": true, "butter_float_to_stop": false, "approach_butter": false, "drop4_closed_rough": true, "drop4_open_floats": true, "mediocre_not_wrecked": true, "steep_no_wreck": true, "swoop_beats_level": true, "fast_shallow_not_butter": true, "glide_20_45s": true, "nos_extends_glide": true, "no_flip_no_roll_limits": true, "peak_tallest": false, "rhythm_30s": false, "level_loses_energy": true, "near_sustain": false, "nos_tiers_match_wanted": true, "big_dolphin_loses": true, "level_hold_sinks": true, "dive90_reaches_vertical": true, "dive90_last_second_recovery": true, "pull_and_turn": true, "recovery_forgiving": true, "closed_never_lifts": true, "no_errors": true}
+FAIL
+exit 0
+=== fly3pull
+Traceback (most recent call last):
+  File "/agent/repos/z-dash-tools/tests/fly3/fly3pull.py", line 49, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/agent/repos/z-dash-tools/tests/fly3/fly3pull.py", line 17, in main
+    box=await pg.locator('#kTilt').bounding_box();await pg.mouse.move(box['x']+20,box['y']+10);await pg.mouse.down();await pg.wait_for_timeout(120);await pg.mouse.up();await pg.wait_for_timeout(200)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 11016, in bounding_box
+    await self._impl_obj.bounding_box(timeout=to_milliseconds(timeout))
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/_impl/locator.py", line 188, in bounding_box
+    return await self._with_element(lambda h, _: h.bounding_box(), timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/_impl/locator.py", line 164, in _with_element
+    result = await self._frame._channel.waitForSelector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.bounding_box: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#kTilt")
+
+exit 1
+=== fly3stuck
+{"rough_slow": {"landing": "other", "end": [114, false, 21.4, 1.05, true, null], "to_rotate_s": 0.57, "takeoff_s": 1.8, "landings_counted": 1}, "rough_slow_tiltdown": {"landing": "other", "end": [165, false, 11.5, 1.05, false, null], "to_rotate_s": 0.57, "takeoff_s": 5.23, "landings_counted": 2}, "hard_hit": {"landing": "HARD HIT", "end": [114, false, 19.4, 1.05, true, null], "to_rotate_s": 2.33, "takeoff_s": 3.57, "landings_counted": 2}, "hard_hit_tiltdown": {"landing": "HARD HIT", "end": [147, false, 14.2, 1.06, false, null], "to_rotate_s": 2.3, "takeoff_s": 5.3, "landings_counted": 2}, "rough_far_world": {"landing": "other", "end": [97, true, -0.0, 0, false, null], "to_rotate_s": null, "takeoff_s": null, "landings_counted": 3}, "rough_fast_pull_now": {"landing": "other", "end": [129, false, 16, 1.05, true, null], "to_rotate_s": 0, "takeoff_s": 1.2, "landings_counted": 4}, "bob_steep_hit": {"hit_mph": 163, "kick_m": 0.25, "takeoff_s": 5, "floating": 0}, "back_to_runway": {"takeoff_s": 4.5, "floating_after_reset": 0}}
+{"rough_slow": true, "rough_slow_tiltdown": true, "hard_hit": true, "hard_hit_tiltdown": true, "rough_far_world": false, "rough_fast_pull_now": true, "bob_steep_hit": true, "back_to_runway": true, "landing_kinds": true, "no_errors": true}
+FAIL
+exit 0
+=== fly3test
+{"turn_dyaw": 2.500536961014079, "climb_dy": -18.68623917725796, "dive_dy": -7.731144158970693, "dive_dv": 2.337833412724798, "nos_dv": 9.81968015388744, "nos_off_throttle": {"dv_vs_no_nos": -0.119, "nos_visual_on": true, "bottle_drained": 0.36, "PASS_no_boost": true}, "coast_5s_thr0_v": 73.78142417164982, "coast_alt": 249.3084715460854, "softstall": false, "softstall_pitch_deg": -57.40051137295392, "softstall_vs": -41.32692184074913, "slow_land": {"tf": 1, "ground": true, "y": 0, "v": 0, "wreck": false, "landKmh": 3.2864925746470437, "bounced": 0}, "takeoff_from_stop": {"tf": 1, "lifted_off": false, "y": 0, "v": 40.38749884411841, "note": "momentum build: holding full pull 9 s may stall/wreck after liftoff; pass = lifted off"}, "fast_steep_bounced": 0, "fast_shallow_bounced": 0, "fast_shallow_ground": false, "ground_30ms_pullback": {"ground": true, "v": 14.7, "y": 0}, "liftoff": {"secs": 3.43, "v_at_liftoff_kmh": 178}, "liftoff_nos": {"secs": 1.5, "v_at_liftoff_kmh": 191}, "air_below_rotate": {"vs": -7.09, "dy": -5.5}, "ground_release_coast": {"v_after": 15.3, "sim_s": 4.0, "thr": 0}, "thr_hold_then_release": {"after_hold": 1, "after_release": 0.45}, "runway_start": {"g": true, "v": 0, "y": 0}, "fps": 30.018761726079205, "errors": []}
+exit 0
+=== fly3tiltq
+{"90_3_-40": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0], "small2": [0, 0], "sweep_max_jump_deg": 2.51}, "90_10_-75": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0], "small2": [0, 0], "sweep_max_jump_deg": 2.49}, "270_-5_50": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0], "small2": [0, 0], "sweep_max_jump_deg": 1.64}, "0_45_2": {"center": [0, 0], "fb_plus30": [0, -1], "fb_minus30": [0, 1], "lr30": [1, 0.17], "small2": [0, 0], "sweep_max_jump_deg": 2.11}, "pause_center": {"lr": 0, "climb": -0.0, "g0": true}, "errors": []}
+{"center_zero": true, "30deg_full": true, "pull_sign": true, "deadzone_2deg": true, "no_jumps": true, "pause_center_same": true, "no_errors": true}
+ALL PASS
+exit 0
+=== fly3touch
+{"throttle_only": {"tup": 1, "nos": 0, "thr": 0.49974999999999914, "nosT": 0}, "throttle_and_nos": {"tup": 1, "nos": 1, "thr": 1, "nosT": 1, "tank": 0.9513939393939395, "pressedT": true, "pressedN": true}, "nos_lifted": {"tup": 1, "nos": 0, "thr": 1}, "all_released": {"tup": 0, "nos": 0, "thr": 0.6133599999999974}, "layout": {"nos_brk_overlap": false, "nos_left": true, "brk_above_nos": true, "tup_right": true}, "errors": [], "PASS_multitouch": true}
+exit 0
+=== fly3wings
+{"start": {"wings": 0, "label": "ARCADE", "ground": true, "v": 0}, "closed_never_lifts": {"max_kmh": 570, "lifted": false, "sim_s": 12}, "fast_launch_from_closed": {"kmh_when_opened": 570, "secs_open_to_liftoff": 0.52}, "open_from_stop": {"secs": 3.48, "liftoff_kmh": 178}, "air_closed": {"popup": "WINGS CLOSED!", "sink_m_per_s": 3.1}, "butter_landing_open": {"landed": true, "butter": true, "kmh": 3.3, "sink": 0.35, "stopped": true, "wings_still_open": 1}, "errors": []}
+exit 0
+=== fly3city
+surface": "n/a"
+  },
+  "runway_nos": {
+   "rotate_s": 1.73,
+   "liftoff_s": 2.9,
+   "surface": "n/a"
+  }
+ },
+ "offroadSlowerButLifts_ok": true,
+ "roofLand": {
+  "x": -312,
+  "y": 26,
+  "z": -737.2,
+  "mph": 49,
+  "ground": true,
+  "gy": 26
+ },
+ "roofStop": {
+  "x": -311.9,
+  "y": 26,
+  "z": -724.3,
+  "mph": 0,
+  "ground": true,
+  "gy": 26
+ },
+ "rooftop": {
+  "landing": "BUMP",
+  "toast": 1,
+  "stop_s": 1.23,
+  "off_roof_s": 3.4,
+  "after3s": {
+   "x": -307.3,
+   "y": 1.41,
+   "z": -577.3,
+   "mph": 100,
+   "ground": false,
+   "gy": 0
+  },
+  "padHit": 1
+ },
+ "roofHardWall": false,
+ "roofHardLW": null,
+ "roofHardAt": {
+  "x": -262,
+  "y": 62.02,
+  "z": 1103.4,
+  "mph": 24,
+  "ground": false,
+  "gy": 62
+ },
+ "roofHard": {
+  "hit": true,
+  "wallHit": false,
+  "leftRoof_s": 5.73,
+  "end": {
+   "x": -262.1,
+   "y": 60.99,
+   "z": 1289,
+   "mph": 111,
+   "ground": false,
+   "gy": 0
+  }
+ },
+ "ramp": {
+  "launched": true,
+  "launch_mph_at": 2.7,
+  "maxY": 80.1,
+  "end": {
+   "x": 62.2,
+   "y": 46.6,
+   "z": 1200.9,
+   "mph": 109,
+   "ground": false,
+   "gy": 0
+  }
+ },
+ "tunnel": {
+  "through": true,
+  "t": 6.4,
+  "walls": 0,
+  "hards": 0,
+  "minMphInside": 106,
+  "end": {
+   "x": -450,
+   "y": 0,
+   "z": 761.8,
+   "mph": 161,
+   "ground": true,
+   "gy": 0
+  }
+ },
+ "tunnelHop": {
+  "ceilHits": 1,
+  "maxY": 8.6,
+  "hards": 0,
+  "landed_s": null,
+  "end": {
+   "x": -449.6,
+   "y": 0.59,
+   "z": 761.3,
+   "mph": 109,
+   "ground": false,
+   "gy": 0
+  },
+  "moving": true
+ },
+ "wallHead": {
+  "hards": 1,
+  "wall": {
+   "a": 90,
+   "n": [
+    0,
+    -1
+   ]
+  },
+  "end": {
+   "x": 394.4,
+   "y": 8.73,
+   "z": 1663.7,
+   "mph": 78,
+   "ground": false,
+   "gy": 0
+  },
+  "outside": true,
+  "notReset": true
+ },
+ "wallGlance": {
+  "skims": 0,
+  "hards": 1,
+  "wall": {
+   "a": 86,
+   "n": [
+    0,
+    -1
+   ]
+  },
+  "end": {
+   "x": 367.6,
+   "y": 36.21,
+   "z": 1683.8,
+   "mph": 10,
+   "ground": false,
+   "gy": 0
+  }
+ },
+ "world": {
+  "objs": 110,
+  "buildings": 91,
+  "tallest": 239,
+  "pads": [
+   26,
+   239,
+   62,
+   18,
+   34,
+   8,
+   8,
+   8,
+   8
+  ],
+  "ringsInside": 0,
+  "runway": "paved",
+  "roads": [
+   281,
+   252,
+   500,
+   56
+  ]
+ },
+ "rooftopLandToastStopTakeoff_ok": true,
+ "roofHardHitThenLeaves_ok": true,
+ "rampLaunchToFlying_ok": true,
+ "tunnelDriveThrough_ok": true,
+ "tunnelCeilingGentle_ok": true,
+ "buildingHitNoReset_ok": true,
+ "glancingSkim_ok": false,
+ "worldShape_ok": true,
+ "noErrors_ok": true
+}
+ERRORS []
+FAILS onRoadAccelSameAsLive glancingSkim
+FAIL
+exit 0
+=== fly3land
+ax_frame_jump": {
+    "y_m": 0.026,
+    "pitch_deg": 0.15,
+    "roll_deg": 0.43,
+    "pos_step_m": 0.722
+   },
+   "end_mph": 0,
+   "end_z": 390.9
+  }
+ },
+ "rough": {
+  "before_live": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.272,
+    "pitch_deg": 15.19,
+    "roll_deg": 0.99,
+    "pos_step_m": 1.545
+   },
+   "end_mph": 43,
+   "end_z": 569.3
+  },
+  "live_rerun_end": [
+   43,
+   569.3
+  ],
+  "after_world": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.272,
+    "pitch_deg": 3.94,
+    "roll_deg": 0.39,
+    "pos_step_m": 1.545
+   },
+   "end_mph": 48,
+   "end_z": 578.2
+  }
+ },
+ "rough_stop": {
+  "before_live": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.276,
+    "pitch_deg": 4.39,
+    "roll_deg": 1.4,
+    "pos_step_m": 1.07
+   },
+   "end_mph": 0,
+   "end_z": 346.7
+  },
+  "live_rerun_end": [
+   0,
+   346.7
+  ],
+  "after_world": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.276,
+    "pitch_deg": 1.14,
+    "roll_deg": 1.06,
+    "pos_step_m": 1.07
+   },
+   "end_mph": 0,
+   "end_z": 346.9
+  }
+ },
+ "hard_hit": {
+  "before_live": {
+   "kind": "HARD HIT",
+   "max_frame_jump": {
+    "y_m": 1.939,
+    "pitch_deg": 65.91,
+    "roll_deg": 0.46,
+    "pos_step_m": 0.719
+   },
+   "end_mph": 10,
+   "end_z": 382.7
+  },
+  "live_rerun_end": [
+   10,
+   382.7
+  ],
+  "after_world": {
+   "kind": "HARD HIT",
+   "max_frame_jump": {
+    "y_m": 1.939,
+    "pitch_deg": 17.09,
+    "roll_deg": 0.22,
+    "pos_step_m": 0.719
+   },
+   "end_mph": 4,
+   "end_z": 366.7
+  }
+ },
+ "banked_rough_stop": {
+  "before_live": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.284,
+    "pitch_deg": 16.81,
+    "roll_deg": 5.19,
+    "pos_step_m": 1.379
+   },
+   "end_mph": 0,
+   "end_z": 428.2
+  },
+  "live_rerun_end": [
+   0,
+   428.1
+  ],
+  "after_world": {
+   "kind": "TOUCHDOWN",
+   "max_frame_jump": {
+    "y_m": 0.284,
+    "pitch_deg": 4.36,
+    "roll_deg": 1.35,
+    "pos_step_m": 1.379
+   },
+   "end_mph": 0,
+   "end_z": 428.8
+  }
+ },
+ "slow_rough_stop": {
+  "before_live": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.258,
+    "pitch_deg": 6.87,
+    "roll_deg": 4.06,
+    "pos_step_m": 0.687
+   },
+   "end_mph": 0,
+   "end_z": 324.8
+  },
+  "live_rerun_end": [
+   0,
+   324.8
+  ],
+  "after_world": {
+   "kind": "ROUGH",
+   "max_frame_jump": {
+    "y_m": 0.258,
+    "pitch_deg": 1.78,
+    "roll_deg": 1.05,
+    "pos_step_m": 0.687
+   },
+   "end_mph": 0,
+   "end_z": 324.9
+  }
+ }
+}
+ERRORS []
+FAILS rough_outcome hard_hit_outcome
+FAIL
+exit 0
+=== garageztest
+imFb": null, "spoiler": null, "rim": "gtx04", "paint": "#1aa6c8", "wings": null, "vis": [], "liv": 0}, "errors": []}
+{"name": "rainbow", "kid": {"on": true, "rimFb": null, "spoiler": null, "rim": "turbine", "paint": "#ff4fd8", "wings": null, "vis": [], "liv": 0}, "errors": []}
+{"name": "cop", "kid": {"on": true, "rimFb": null, "spoiler": null, "rim": "stock", "paint": "#0e0f13", "wings": null, "vis": ["lightbar"], "liv": 1}, "errors": []}
+{"name": "batmobile", "kid": {"on": true, "rimFb": null, "spoiler": "gtwing", "rim": "5spoke", "paint": "#121318", "wings": null, "vis": ["gtwing"], "liv": 0}, "cycle": {"duck_max_tilt": 0, "duck_follows_stock": false, "min_k_deploy": 1, "had_midfade": false, "flight": {"k": 1, "scale": 1, "ground": false, "wingsVis": [], "duckParent": false}, "spoiler_rot_change": 0, "landed": {"k": 1, "scale": 1, "tf": 0, "ground": true, "wreck": false}}, "PASS_cycle": false, "errors": []}
+{"name": "duck", "kid": {"on": true, "rimFb": null, "spoiler": "duck", "rim": "star", "paint": "#e0359f", "wings": null, "vis": ["duck"], "liv": 0}, "cycle": {"duck_max_tilt": 0, "duck_follows_stock": false, "min_k_deploy": 1, "had_midfade": false, "flight": {"k": 1, "scale": 1, "ground": false, "wingsVis": [], "duckParent": false}, "spoiler_rot_change": 0, "landed": {"k": 1, "scale": 1, "tf": 0, "ground": true, "wreck": false}}, "PASS_cycle": false, "errors": []}
+{"name": "twin", "kid": {"on": true, "rimFb": null, "spoiler": "twin", "rim": "mesh", "paint": "#3cc24a", "wings": null, "vis": ["twin"], "liv": 0}, "cycle": {"duck_max_tilt": 0, "duck_follows_stock": false, "min_k_deploy": 1, "had_midfade": false, "flight": {"k": 1, "scale": 1, "ground": false, "wingsVis": [], "duckParent": false}, "spoiler_rot_change": 0, "landed": {"k": 1, "scale": 1, "tf": 0, "ground": true, "wreck": false}}, "PASS_cycle": false, "errors": []}
+{"name": "bolt", "kid": {"on": true, "rimFb": null, "spoiler": "bolt", "rim": "deepdish", "paint": "#d9a514", "wings": null, "vis": ["bolt"], "liv": 0}, "cycle": {"duck_max_tilt": 0, "duck_follows_stock": false, "min_k_deploy": 1, "had_midfade": false, "flight": {"k": 1, "scale": 1, "ground": false, "wingsVis": [], "duckParent": false}, "spoiler_rot_change": 0, "landed": {"k": 1, "scale": 1, "tf": 0, "ground": true, "wreck": false}}, "PASS_cycle": false, "errors": []}
+{"name": "badrim", "kid": {"on": true, "rimFb": "gtx99", "spoiler": null, "rim": "stock", "paint": "#1aa6c8", "wings": null, "vis": [], "liv": 0}, "errors": []}
+FAIL
+exit 0
+=== world2test
+rue,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 650,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    }
+   ]
+  },
+  "launched": 20,
+  "total": 20
+ },
+ "parallel": [
+  {
+   "nm": "south_slope",
+   "z": 1777,
+   "endX": 720,
+   "airFrames": 0,
+   "maxDyFrame": 0.033,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  },
+  {
+   "nm": "south_crest",
+   "z": 1779.7,
+   "endX": 722,
+   "airFrames": 0,
+   "maxDyFrame": 0.063,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  },
+  {
+   "nm": "north_slope",
+   "z": 1843,
+   "endX": 720,
+   "airFrames": 0,
+   "maxDyFrame": 0.033,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  },
+  {
+   "nm": "north_crest",
+   "z": 1840.3,
+   "endX": 722,
+   "airFrames": 0,
+   "maxDyFrame": 0.063,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  }
+ ],
+ "rampsOnRoads": [
+  {
+   "oid": 83,
+   "edge": 76,
+   "kind": "street"
+  },
+  {
+   "oid": 83,
+   "edge": 76,
+   "kind": "street"
+  },
+  {
+   "oid": 84,
+   "edge": 87,
+   "kind": "street"
+  },
+  {
+   "oid": 84,
+   "edge": 87,
+   "kind": "street"
+  },
+  {
+   "oid": 85,
+   "edge": 134,
+   "kind": "street"
+  },
+  {
+   "oid": 85,
+   "edge": 134,
+   "kind": "street"
+  },
+  {
+   "oid": 86,
+   "edge": 163,
+   "kind": "street"
+  },
+  {
+   "oid": 86,
+   "edge": 163,
+   "kind": "street"
+  },
+  {
+   "oid": 87,
+   "edge": 189,
+   "kind": "street"
+  },
+  {
+   "oid": 87,
+   "edge": 189,
+   "kind": "street"
+  },
+  {
+   "oid": 88,
+   "edge": 19,
+   "kind": "highway"
+  },
+  {
+   "oid": 88,
+   "edge": 20,
+   "kind": "highway"
+  }
+ ],
+ "roadsBlocked": [
+  {
+   "id": 20,
+   "kind": "highway",
+   "by": [
+    88
+   ]
+  },
+  {
+   "id": 76,
+   "kind": "street",
+   "by": [
+    83
+   ]
+  },
+  {
+   "id": 87,
+   "kind": "street",
+   "by": [
+    84
+   ]
+  },
+  {
+   "id": 134,
+   "kind": "street",
+   "by": [
+    85
+   ]
+  },
+  {
+   "id": 163,
+   "kind": "street",
+   "by": [
+    86
+   ]
+  },
+  {
+   "id": 189,
+   "kind": "street",
+   "by": [
+    87
+   ]
+  }
+ ],
+ "hoops": 13,
+ "loops": 1,
+ "pipes": 1,
+ "track": 36,
+ "riverSlowsSinksRecovers_ok": true,
+ "loopTraversable_ok": true,
+ "halfPipeTraversable_ok": true,
+ "everyRampLaunches_ok": true,
+ "bankLaunchesEverywhere_ok": true,
+ "bankParallelSmooth_ok": true,
+ "rampsOffRoads_ok": false,
+ "noErrors_ok": true
+}
+ERRORS []
+FAILS rooftopEasier rampsOffRoads
+FAIL
+DONE fail=1
+EXIT:0

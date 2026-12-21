@@ -1,0 +1,214 @@
+=== wantedsmoke
+{"ph":"play","d":56,"v":56,"z":-1.97,"heat":0,"bust":0,"cops":0,"tr":2,"stats":{"copsOut":0,"bars":0,"cars":0,"pads":0,"nos":0,"takedowns":0,"wrecked":0,"refused":0,"sketchy":0,"smashes":0,"spun":0,"ramTD":0,"trafficTD":0},"fps":false}
+errors []
+wantedsmoke 0
+=== w1equiv_jr
+{
+ "touch1": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=71.025 td=2",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch2": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.811667 td=6",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch3": {
+  "ok": true,
+  "steps": 28,
+  "end": "end:boxed t=10.633333 td=0",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch4": {
+  "ok": true,
+  "steps": 132,
+  "end": "end:boxed t=62.045833 td=1",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch5": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.129167 td=8",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "touch6": {
+  "ok": true,
+  "steps": 45,
+  "end": "end:boxed t=19.183333 td=0",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt1": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.465 td=6",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt2": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=69.92 td=6",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt3": {
+  "ok": true,
+  "steps": 150,
+  "end": "play t=68.403333 td=11",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt4": {
+  "ok": true,
+  "steps": 30,
+  "end": "end:boxed t=11.2625 td=1",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt5": {
+  "ok": true,
+  "steps": 26,
+  "end": "end:boxed t=9.883333 td=0",
+  "verB": 1,
+  "firstDiff": null
+ },
+ "tilt6": {
+  "ok": true,
+  "steps": 26,
+  "end": "end:boxed t=9.6 td=0",
+  "verB": 1,
+  "firstDiff": null
+ }
+}
+errors []
+ALL 12 RUNS IDENTICAL
+w1equiv_jr 0
+=== l4tunetest
+{"rate3":{"tells":10,"pits":6,"exposes":5,"phase":"play"},"rate4":{"tells":14,"pits":13,"exposes":17,"phase":"play"},"nosL":{"1":{"tr":[[0.93,36.76,37.24,6.1,1],[10.07,39.34,39.44,6.1,1],[9.5,41.79,41.64,6.1,1],[8.92,44.08,43.72,6.1,1],[8.35,46.24,45.67,6.3,1],[7.8,48.25,47.49,6.4,1],[7.26,50.13,49.19,6.6,1],[6.74,51.87,50.76,6.9,1],[6.24,53.49,52.23,7.2,1],[5.77,54.99,53.58,7.5,1]],"g0":6.1,"gEnd":7.9,"grow":1.78,"closeBackS":0.62},"2":{"tr":[[0.93,36.76,37.24,6.1,1],[10.07,39.34,39.46,6.1,1],[9.5,41.79,41.69,6.1,1],[8.92,44.08,43.79,6.1,1],[8.35,46.24,45.76,6.2,1],[7.8,48.25,47.6,6.4,1],[7.26,50.13,49.32,6.5,1],[6.74,51.87,50.91,6.8,1],[6.24,53.49,52.39,7,1],[5.77,54.99,53.76,7.3,1]],"g0":6.1,"gEnd":7.6,"grow":1.52,"closeBackS":0.57},"3":{"tr":[[0.93,36.76,36.27,6.2,1],[10.07,39.34,38.52,6.4,1],[9.5,41.79,40.78,6.6,1],[8.92,44.08,42.9,6.9,1],[8.35,46.24,44.89,7.2,1],[7.8,48.25,46.75,7.5,1],[7.26,50.13,48.49,7.9,1],[6.74,51.87,50.1,8.4,1],[6.24,53.49,51.6,8.8,1],[5.77,54.99,52.98,9.3,1]],"g0":6.2,"gEnd":9.8,"grow":3.65,"closeBackS":0.9},"4":{"tr":[[0.93,36.76,42.76,2.6,1],[10.07,39.34,45.03,1.2,1],[9.5,41.79,47.31,-0.2,1],[8.92,44.08,48.39,-1.5,1],[8.35,46.24,49.15,-2.4,1],[7.8,48.25,48.77,-2.9,1],[7.26,50.13,46.77,-2.5,1],[6.74,51.87,46.45,-1.3,1],[6.24,53.49,47.96,0.1,1],[5.77,54.99,49.36,1.5,1]],"g0":2.6,"gEnd":2.9,"grow":0.31,"closeBackS":0}},"catchL":{"1":4.27,"2":3.15,"3":2.72,"4":2.53},"bump":{"bumped":true,"vib":2,"jMax":0,"dropBackMax":5.1,"kb":0,"hit":false,"msg":"HE PUSHED BACK!"},"pitRateL3_ok":true,"pitRateL4_ok":true,"pitCycleExposes_ok":true,"nosGapGrowsSlowly_ok":true,"copsCatchUpFast_ok":true,"l4BumpVibrates_ok":true,"l4BumpNoFlicker_ok":true,"l4BumpLimitedDropBack_ok":true,"lossBump":{"pct":1,"mph":0.7,"spin":0.5},"lossPit":{"pct":8,"mph":5.69,"spin":0.5},"open":{"opens":[3.02],"log":[["w4open",3.02,5.38]]},"herPit3":{"hit":true,"dbg":"d,lane,z,fz,slot,vz,v,hit,yaw,spin,fade,laneT,dodgeT,dodgeZ,rampSeen,jostle,seen,chT,alT,cyc,fun,ctl,spunOut,fly","herPits":1,"after":0.22},"l4BumpLossSmall_ok":true,"l4PitLossSmall_ok":true,"l3OpenAbout3s_ok":true,"l3HerPitInOpen_ok":true,"noErrors_ok":true}
+ERRORS []
+FAILS 
+l4tunetest 0
+=== heatfixtest
+{"oil":{"kind":"oil","d":0.0309,"timePart":0.0309,"heatFromEvent":0,"lv":1,"td":1,"oilTD":1,"missed":0,"msg":null,"phase":"play"},"miss":{"kind":"miss","d":0.5333,"timePart":0.0333,"heatFromEvent":0.5,"lv":1,"td":0,"oilTD":0,"missed":1,"msg":"MISSED THE RAMP! / +½ HEAT · take the ramp to escape!","phase":"play"},"take":{"kind":"take","d":0.0242,"timePart":0.0242,"heatFromEvent":0,"lv":1,"td":0,"oilTD":0,"missed":0,"msg":null,"phase":"end"},"oilTakedownHappened_ok":true,"oilZeroHeat_ok":true,"missedRampHalfBar_ok":true,"takenRampZero_ok":true,"miss2":{"lv":2,"ups":[["ramp",2,1.03]]},"missTipsLevelAsRamp_ok":true,"hudPulse":{"prog":0.6562500000000001,"hpop":true},"hudPulseState_ok":true,"rev2":{"n":2,"end":6.23,"firstAlong":7.05,"resumeAfter":0.82,"minX":-8.7,"maxAhead":18,"minZnear":3.19,"offScreenS":0,"strikes":0},"revealOnScreen_ok":true,"revealSideLanes_ok":true,"revealResumesFast_ok":true,"revealPassedHer_ok":true,"dbl":{"strikes":1,"lives":[["rear",0.2]]},"oneLifePerIncident_ok":true,"noErrors_ok":true}
+ERRORS []
+FAILS 
+heatfixtest 0
+=== l4traffictest
+{
+ "seed11": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 121,
+  "restarts": 7
+ },
+ "seed4242": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 124,
+  "restarts": 6
+ },
+ "seed777": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 124,
+  "restarts": 6
+ },
+ "seed90210": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 125,
+  "restarts": 6
+ },
+ "l4": {
+  "civilians": 493,
+  "z": 493,
+  "pct": 100,
+  "towTrucks": 1,
+  "paintsUsed": 9,
+  "bad": []
+ },
+ "l4_all_civilians_are_Z": true,
+ "l4_varied_paint": true,
+ "v2l1_unchanged": true,
+ "v2l1_n": 27,
+ "v2l2_unchanged": true,
+ "v2l2_n": 27,
+ "v2l3_unchanged": true,
+ "v2l3_n": 23,
+ "v1l4_unchanged": true,
+ "v1l4_n": 32,
+ "v1l6_unchanged": true,
+ "v1l6_n": 37,
+ "l4_same_rng_opening": true,
+ "l4_opening_identical_spawns": 13,
+ "perf": {
+  "dense9": {
+   "base": {
+    "avgMs": 32.34,
+    "p95": 90.2,
+    "vis": 10
+   },
+   "new": {
+    "avgMs": 37.12,
+    "p95": 94.8,
+    "vis": 10
+   },
+   "ratio": 1.148
+  },
+  "natural": {
+   "base": {
+    "avgMs": 60.85,
+    "p95": 190.7,
+    "vis": 4
+   },
+   "new": {
+    "avgMs": 85.6,
+    "p95": 190,
+    "vis": 4
+   },
+   "ratio": 1.407
+  }
+ },
+ "zn_beforeD": {
+  "full": 0,
+  "spr": 1250,
+  "built": 11
+ },
+ "zn_afterD": {
+  "full": 0,
+  "spr": 1249,
+  "built": 11
+ },
+ "zn_beforeN": {
+  "full": 45,
+  "spr": 4258,
+  "built": 19
+ },
+ "zn_afterN": {
+  "full": 45,
+  "spr": 4251,
+  "built": 19
+ },
+ "no_page_errors": true,
+ "errs": []
+}
+PASS
+l4traffictest 0
+w1equiv_nosw 0

@@ -1,0 +1,54 @@
+=== reopentest branch
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:19100/pages-reopen/?zdpwa
+Call log:
+  - navigating to "http://localhost:19100/pages-reopen/?zdpwa", waiting until "domcontentloaded"
+
+    at open (/agent/repos/z-dash-tools/tests/jr/reopentest.js:8:135)
+    at async /agent/repos/z-dash-tools/tests/jr/reopentest.js:11:11 {
+  log: [
+    '  - navigating to "http://localhost:19100/pages-reopen/?zdpwa", waiting until "domcontentloaded"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.24.0
+reopentest_branch 1
+=== w1equiv branch
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:18900/index.html?passenger&notut&kidseed&wanted&ktab=wanted
+Call log:
+  - navigating to "http://localhost:18900/index.html?passenger&notut&kidseed&wanted&ktab=wanted", waiting until "load"
+
+    at runAll (/agent/repos/z-dash-tools/tests/jr/w1equiv.js:7:13)
+    at async /agent/repos/z-dash-tools/tests/jr/w1equiv.js:21:14 {
+  log: [
+    '  - navigating to "http://localhost:18900/index.html?passenger&notut&kidseed&wanted&ktab=wanted", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.24.0
+w1equiv_branch 1
+=== creditstest branch
+{"noErrors":true}
+ERRORS []
+FAILS EXC page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+  - navigating to "undefined?notut&nocd", waiting until "domcontentloaded"
+
+creditstest_branch 1
+=== creditstest main
+{"noErrors":true}
+ERRORS []
+FAILS EXC page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+  - navigating to "undefined?notut&nocd", waiting until "domcontentloaded"
+
+creditstest_main 1
