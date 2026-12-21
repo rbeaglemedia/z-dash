@@ -1,0 +1,7 @@
+Portrait review-fix verification
+sha 1243f5619501af534ad6f6746e3c9451153605f1
+smoke PASS
+fly3 DONE fail=1 (fly3pull exit 1, same as prior main rerun)
+bench paired_ratio_median 1.06
+w1equiv nosw ALL 12 RUNS IDENTICAL
+jr wantedsmoke w1equiv_jr l4tune heatfix l4traffic exit 0
