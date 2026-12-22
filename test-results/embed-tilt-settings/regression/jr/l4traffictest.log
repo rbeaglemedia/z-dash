@@ -1,0 +1,107 @@
+{
+ "seed11": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 121,
+  "restarts": 6
+ },
+ "seed4242": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 124,
+  "restarts": 6
+ },
+ "seed777": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 124,
+  "restarts": 6
+ },
+ "seed90210": {
+  "lvl": [
+   2,
+   4
+  ],
+  "spawned": 125,
+  "restarts": 6
+ },
+ "l4": {
+  "civilians": 493,
+  "z": 493,
+  "pct": 100,
+  "towTrucks": 1,
+  "paintsUsed": 9,
+  "bad": []
+ },
+ "l4_all_civilians_are_Z": true,
+ "l4_varied_paint": true,
+ "v2l1_unchanged": true,
+ "v2l1_n": 27,
+ "v2l2_unchanged": true,
+ "v2l2_n": 27,
+ "v2l3_unchanged": true,
+ "v2l3_n": 23,
+ "v1l4_unchanged": true,
+ "v1l4_n": 32,
+ "v1l6_unchanged": true,
+ "v1l6_n": 37,
+ "l4_same_rng_opening": true,
+ "l4_opening_identical_spawns": 13,
+ "perf": {
+  "dense9": {
+   "base": {
+    "avgMs": 35.71,
+    "p95": 80.1,
+    "vis": 10
+   },
+   "new": {
+    "avgMs": 42.12,
+    "p95": 91.1,
+    "vis": 10
+   },
+   "ratio": 1.18
+  },
+  "natural": {
+   "base": {
+    "avgMs": 65.75,
+    "p95": 205,
+    "vis": 4
+   },
+   "new": {
+    "avgMs": 93.73,
+    "p95": 209.7,
+    "vis": 4
+   },
+   "ratio": 1.426
+  }
+ },
+ "zn_beforeD": {
+  "full": 0,
+  "spr": 1251,
+  "built": 11
+ },
+ "zn_afterD": {
+  "full": 0,
+  "spr": 1250,
+  "built": 11
+ },
+ "zn_beforeN": {
+  "full": 46,
+  "spr": 4253,
+  "built": 19
+ },
+ "zn_afterN": {
+  "full": 46,
+  "spr": 4260,
+  "built": 19
+ },
+ "no_page_errors": true,
+ "errs": []
+}
+PASS

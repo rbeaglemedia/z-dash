@@ -1,0 +1,18 @@
+Tests ran on commit b5036e021d6c269f95ec1e6ecd459a4f76069632
+
+smoke: PASS
+fly3 suite: DONE fail=1
+  fly3pull exit 1: Timeout waiting for #kTilt on world.html. Same timeout on origin/main 352e7ae. world.html currently has no #kTilt element.
+  Other fly3 tests exited 0. Some printed internal FAIL lines (fly3closed, fly3mom, fly3stuck, fly3city, fly3land, garageztest, world2test) but still exited 0.
+bench: PASS  paired_ratio_median 1.07  fps_median base 11.7 new 19.1
+JR passcode-free:
+  wantedsmoke PASS
+  w1equiv PASS (12 identical)
+  w1equiv_jr PASS (12 identical)
+  l4tunetest PASS
+  heatfixtest PASS
+  l4traffictest PASS
+  reopentest FAIL on branch and on main (#btnNeonZ not visible)
+  creditstest FAIL on branch and on main (factoryShown)
+JR passcode tests not run: ZD_TEST_PASSCODE is unset in this environment.
+embed verify: PASS (see after/verify.json)
