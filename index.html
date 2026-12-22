@@ -669,7 +669,22 @@ body:has(#alert:not(.hidden)) .toast { top: calc(env(safe-area-inset-top, 0px) +
 /* Settings: pinned close button (always reachable on short landscape phones) */
 #settings .panel { position: relative; max-height: calc(100% - 16px); }
 #settings:not(.hidden) { bottom: 0; } /* top is set to the visible top bar's bottom so the tabs and gear stay tappable */
-#settings .panel .closex { position: sticky; top: 0; float: right; z-index: 3; width: 44px; height: 44px; margin: -4px -8px 4px 8px; padding: 0; font-size: 20px; line-height: 1; border: 1px solid var(--red); background: #0a0506; color: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(255,42,61,.45); }
+#settings .panel .sethead { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 8px; padding: 2px 0 6px; background: #0a0506; }
+#settings .panel .sethead-title { font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: 3px; color: var(--red); }
+#settings .panel .closex { position: static; float: none; z-index: 3; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 20px; line-height: 1; border: 1px solid var(--red); background: #0a0506; color: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(255,42,61,.45); flex: none; }
+@media (max-width: 430px) {
+  #settings { padding: 8px; box-sizing: border-box; }
+  #settings .panel { width: 100%; max-width: 100%; padding: 10px 12px; overflow-x: hidden; overflow-y: auto; box-sizing: border-box; }
+  #settings .kidrow, #settings .linkrow, #settings #kFpsRow { flex-direction: column; align-items: stretch; gap: 8px; }
+  #settings .kidrow button, #settings .linkrow button, #settings #kFpsRow button, #settings .zdDevRow button { width: 100%; white-space: normal; letter-spacing: 1px; }
+  #settings .kidrow .mute, #settings .linkrow .mute, #settings #kFpsRow .mute, #settings .zdDevRow .mute, #settings .mute { min-width: 0; overflow-wrap: anywhere; }
+  #settings .spcid { flex-direction: column; align-items: stretch; width: 100%; }
+  #settings .spcid input { width: 100%; max-width: 100%; box-sizing: border-box; }
+  #settings .logrow { grid-template-columns: 1fr; }
+  #settings .panel h3 { letter-spacing: 2px; }
+  #settings .row { max-width: 100%; }
+  #settings .inl, #settings .filebtn, #settings .adsel { max-width: 100%; }
+}
 
 /* DRAG downshift: small, just left of SHIFT, bottom-aligned (never on SHIFT, NOS or the HUD) */
 .kddown { right: calc(18px + min(132px, 33vh) + 12px); bottom: 16px; width: min(56px, 15vh); height: min(56px, 15vh); min-width: 44px; min-height: 44px; background: rgba(10,30,60,.85); border: 2px solid #3ee6ff; box-shadow: 0 0 12px rgba(62,230,255,.6); color: #bff6ff; font-size: clamp(14px, 4vh, 20px); line-height: 1; }
@@ -773,7 +788,7 @@ body:not(.kidon) #kFpsRow { display: none; }
 <meta name="apple-mobile-web-app-title" content="Z-DASH">
 <meta name="application-name" content="Z-DASH">
 <script>try{var _kz=new URLSearchParams(location.search);if(_kz.get('kidz')==='1'||localStorage.getItem('zdash.kidzBtn')==='1')document.documentElement.classList.add('kidz-on');}catch(e){}</script>
-<script>window.ZD_BUILD = '1797898000-world42';
+<script>window.ZD_BUILD = '1797909960-world42';
 /* offline: the service worker caches the app so it runs with no internet after one online visit. Pages load network-first,
    so a new deploy shows straight away. If a newer build takes over while this page is open: reload once by itself when
    nothing is in progress, otherwise show a small "Update ready" button. */
@@ -918,10 +933,10 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
   <div id="fps" class="fps hidden">-- FPS</div>
   <div id="settings" class="overlay hidden">
     <div class="panel">
-      <div class="kidrow"><button id="tglKid" class="tgl kidtgl">PASSENGER MODE: OFF</button><span class="mute">Kids' version of the dash for a young passenger: DRIVE · CAR · ROAD game · BOOST · GARAGE. Your screens, layout and live data stay exactly as they are, and this same toggle brings them back.</span></div>
-      <div class="kidrow joinrow" id="joinRow"><button id="btnJoin" class="tgl kidtgl">JOIN DAD'S CAR</button><span class="mute" id="joinMsg">Get live data from Dad's phone so real drives count: ×2 coins, part boxes and 0-60 fireworks. Pair with two QR codes.</span></div>
-      <div class="linkrow" id="shareRow"><button id="btnShare" class="tgl">SHARE TO PASSENGER</button><span class="mute" id="shareMsg">Send live data from this phone to her iPad's Passenger Mode (same Wi-Fi or this phone's hotspot, no internet needed). Pair once per drive with two QR codes.</span></div>
-      <div class="linkrow passrow" id="passRow"><button id="btnPass" class="tgl">SET PARENT PASSCODE</button><span class="mute" id="passStat"></span></div>
+      <div class="kidrow"><button id="tglKid" class="tgl kidtgl">PASSENGER MODE: OFF</button><span class="mute">Passenger Mode: DRIVE · CAR · ROAD game · BOOST · GARAGE. Your screens, layout and live data stay exactly as they are, and this same toggle brings them back.</span></div>
+      <div class="kidrow joinrow" id="joinRow"><button id="btnJoin" class="tgl kidtgl">JOIN DRIVER CAR</button><span class="mute" id="joinMsg">Get live data from the driver phone so real drives count: ×2 coins, part boxes and 0-60 fireworks. Pair with two QR codes.</span></div>
+      <div class="linkrow" id="shareRow"><button id="btnShare" class="tgl">SHARE TO PASSENGER</button><span class="mute" id="shareMsg">Send live data from this phone to the passenger device's Passenger Mode (same Wi-Fi or this phone's hotspot, no internet needed). Pair once per drive with two QR codes.</span></div>
+      <div class="linkrow passrow" id="passRow"><button id="btnPass" class="tgl">SET DRIVER PASSCODE</button><span class="mute" id="passStat"></span></div>
       <div class="regrow" id="regRow"><button id="btnRegDrv" class="tgl">REGISTER AS DRIVER DEVICE</button></div>
       <h3>ORIENTATION <span class="mute">· landscape stays locked unless you switch · saved on this phone</span></h3>
       <div class="row"><button id="tglOrient" class="tgl">PORTRAIT MODE: OFF</button><span class="mute small">One tap switches the dash to a stacked portrait layout. Landscape stays the default so the phone can sit on the mount.</span></div>
@@ -8519,15 +8534,15 @@ var qrcode = function() {
   }); };
   R.say = (el, t) => { const s = el && el.querySelector('.pcsub'); if (s) s.textContent = t; };
   /* ask for the passcode; resolves true when correct (or when no passcode exists) */
-  R.gate = async function (why) { if (!S.pass) return true; for (let i = 0; i < 3; i++) { const l = R.locked(); const pin = await R.keypad('PARENT PASSCODE', l ? `Too many tries. Wait ${l} s.` : why || 'Enter the parent passcode'); if (pin == null) return false; if (await R.check(pin)) return true; } return false; };
+  R.gate = async function (why) { if (!S.pass) return true; for (let i = 0; i < 3; i++) { const l = R.locked(); const pin = await R.keypad('DRIVER PASSCODE', l ? `Too many tries. Wait ${l} s.` : why || 'Enter the driver passcode'); if (pin == null) return false; if (await R.check(pin)) return true; } return false; };
   R.setup = async function () {
     if (S.pass && !(await R.gate('Enter the CURRENT passcode to change it'))) return false;
-    const a = await R.keypad(S.pass ? 'NEW PASSCODE' : 'SET PARENT PASSCODE', 'Pick 4 to 6 digits. This phone becomes the DRIVER device.'); if (a == null) return false;
+    const a = await R.keypad(S.pass ? 'NEW PASSCODE' : 'SET DRIVER PASSCODE', 'Pick 4 to 6 digits. This phone becomes the DRIVER device.'); if (a == null) return false;
     const b = await R.keypad('CONFIRM PASSCODE', 'Type it again'); if (b == null) return false; if (a !== b) { R.toast('Passcodes did not match. Nothing changed.'); return false; }
-    await R.setPass(a); R.toast('Parent passcode set. This phone is the driver device.'); return true;
+    await R.setPass(a); R.toast('Driver passcode set. This phone is the driver device.'); return true;
   };
   R.recover = async function () {
-    if (!S.pass) { R.toast("Pair with Dad's phone once (JOIN DAD'S CAR) so this device can check the passcode."); return false; }
+    if (!S.pass) { R.toast("Pair with the driver phone once (JOIN DRIVER CAR) so this device can check the passcode."); return false; }
     if (!(await R.gate('Register THIS device as the driver device'))) return false; R.registerDriver(); if (ZD.Kid && ZD.Kid.setOn) ZD.Kid.setOn(false); R.toast('This device is now the driver device.'); return true;
   };
   R.toast = (t) => { const k = ZD.Kid && ZD.Kid.toast; if (k && document.body.classList.contains('kidon')) k(t, 3200); else { const el = $('#toast'); if (!el) return; el.textContent = t; el.classList.remove('hidden'); clearTimeout(R._tt); R._tt = setTimeout(() => el.classList.add('hidden'), 3200); } };
@@ -8536,7 +8551,7 @@ var qrcode = function() {
   R.apply = function () {
     const b = document.body; if (!b) return; b.classList.toggle('zd-passdev', R.isPassengerDev()); b.classList.toggle('zd-locked', R.needsPass());
     const st = $('#passStat'), bp = $('#btnPass');
-    if (bp) bp.textContent = S.pass ? 'CHANGE PASSCODE' : 'SET PARENT PASSCODE';
+    if (bp) bp.textContent = S.pass ? 'CHANGE PASSCODE' : 'SET DRIVER PASSCODE';
     if (st) st.textContent = !S.pass ? 'No passcode yet: Passenger Mode can be left without one. Set it here and this phone becomes the driver device.' : R.isDriverDev() ? 'This phone is the DRIVER device. Leaving Passenger Mode needs the passcode.' : 'Passenger device.';
   };
   function wire() {
@@ -8629,7 +8644,7 @@ var qrcode = function() {
 
   // ---------- her iPad (guest) ----------
   L.join = async function (code) {
-    const d = await L.decode(code); if (d.type !== 'offer') throw new Error("That is not Dad's code");
+    const d = await L.decode(code); if (d.type !== 'offer') throw new Error("That is not the driver code");
     { const oc = L.ch, op = L.pc; L.ch = null; L.pc = null; clearTimeout(L.graceT); try { oc && oc.close(); op && op.close(); } catch (e) {} }
     L.role = 'guest'; L.state = 'answering'; emit();
     const pc = (L.pc = newPC()); pc.ondatachannel = (e) => bind(e.channel);
@@ -8665,8 +8680,8 @@ var qrcode = function() {
           <div id="lkCam" class="lkcam hidden"><video id="lkVideo" playsinline muted></video><span>Point the camera at the code</span></div>
           <div class="lkbtns" id="lkBtns"></div>
           <details class="lkhelp"><summary>Hotspot help</summary><ol>
-            <li><b>Dad's phone:</b> turn on <b>Personal Hotspot</b> (iPhone: Settings → Personal Hotspot → Allow Others to Join · Android: Hotspot &amp; tethering).</li>
-            <li><b>Her iPad:</b> Settings → Wi-Fi → join Dad's phone. It's fine that it says "no internet".</li>
+            <li><b>Driver phone:</b> turn on <b>Personal Hotspot</b> (iPhone: Settings → Personal Hotspot → Allow Others to Join · Android: Hotspot &amp; tethering).</li>
+            <li><b>Passenger device:</b> Settings → Wi-Fi → join the driver phone. It's fine that it says "no internet".</li>
             <li>Open Z-DASH on both, keep both screens on, then pair here. Allow the camera when asked: it is what lets the two find each other.</li>
             <li>Stuck on "Connecting…"? Check both are on the same hotspot, turn off VPN / iCloud Private Relay, then tap ✕ and pair again.</li></ol></details>
           <details class="lkpaste"><summary>No camera? Copy / paste the code</summary><textarea id="lkCode" rows="3" spellcheck="false" placeholder="paste the other device's code"></textarea><div class="lkbtns"><button id="lkCopy">COPY MY CODE</button><button id="lkUse">USE PASTED CODE</button></div></details>
@@ -8677,28 +8692,28 @@ var qrcode = function() {
     el.classList.remove('hidden'); return el;
   }
   L.openShare = async function () {
-    const el = panel(false); $('#lkTitle').textContent = 'SHARE TO PASSENGER'; $('#lkStep').innerHTML = '<p><b>1.</b> On her iPad: Passenger Mode → ⚙ → <b>JOIN DAD\'S CAR</b>, and scan this code.</p><p><b>2.</b> Then scan the code her iPad shows.</p><p class="mute">Both on the same Wi-Fi or this phone\'s hotspot. No internet needed.</p>';
-    $('#lkBtns').innerHTML = '<button id="lkScan" class="hot">SCAN HER CODE</button>'; setMsg('Making a pairing code…');
+    const el = panel(false); $('#lkTitle').textContent = 'SHARE TO PASSENGER'; $('#lkStep').innerHTML = '<p><b>1.</b> On the passenger device: Passenger Mode → ⚙ → <b>JOIN DRIVER CAR</b>, and scan this code.</p><p><b>2.</b> Then scan the code the passenger device shows.</p><p class="mute">Both on the same Wi-Fi or this phone\'s hotspot. No internet needed.</p>';
+    $('#lkBtns').innerHTML = '<button id="lkScan" class="hot">SCAN PASSENGER CODE</button>'; setMsg('Making a pairing code…');
     const use = async (code) => { try { await L.acceptAnswer(code); setMsg('Connecting…'); } catch (e) { setMsg(e.message); } };
     $('#lkScan').addEventListener('click', () => L.scan(use)); $('#lkUse').addEventListener('click', () => use($('#lkCode').value));
-    try { qrTo($('#lkQr'), await L.share()); setMsg('Waiting for her iPad…'); } catch (e) { setMsg('Could not start sharing: ' + e.message); }
+    try { qrTo($('#lkQr'), await L.share()); setMsg('Waiting for the passenger device…'); } catch (e) { setMsg('Could not start sharing: ' + e.message); }
   };
   L.openJoin = function () {
-    const el = panel(true); $('#lkTitle').textContent = "JOIN DAD'S CAR"; $('#lkQr').innerHTML = '<div class="lkph">Dad\'s phone: Settings → <b>SHARE TO PASSENGER</b></div>'; delete $('#lkQr').dataset.code;
-    $('#lkStep').innerHTML = '<p><b>1.</b> Scan the code on Dad\'s phone.</p><p><b>2.</b> Show Dad the code that appears here.</p><p class="mute">Then real drives count: <b>×2 coins</b> and part boxes!</p>';
-    $('#lkBtns').innerHTML = '<button id="lkScan" class="hot">SCAN DAD\'S CODE</button>'; setMsg('');
-    const use = async (code) => { try { setMsg('Got it! Making your code…'); const a = await L.join(code); qrTo($('#lkQr'), a); $('#lkStep').innerHTML = '<p><b>2.</b> Show this code to Dad\'s phone. He taps <b>SCAN HER CODE</b>.</p>'; $('#lkBtns').innerHTML = ''; setMsg('Waiting for Dad…'); } catch (e) { setMsg(e.message); } };
+    const el = panel(true); $('#lkTitle').textContent = "JOIN DRIVER CAR"; $('#lkQr').innerHTML = '<div class="lkph">Driver phone: Settings → <b>SHARE TO PASSENGER</b></div>'; delete $('#lkQr').dataset.code;
+    $('#lkStep').innerHTML = '<p><b>1.</b> Scan the code on the driver phone.</p><p><b>2.</b> Show the driver the code that appears here.</p><p class="mute">Then real drives count: <b>×2 coins</b> and part boxes!</p>';
+    $('#lkBtns').innerHTML = '<button id="lkScan" class="hot">SCAN DRIVER CODE</button>'; setMsg('');
+    const use = async (code) => { try { setMsg('Got it! Making your code…'); const a = await L.join(code); qrTo($('#lkQr'), a); $('#lkStep').innerHTML = '<p><b>2.</b> Show this code to the driver phone. The driver taps <b>SCAN PASSENGER CODE</b>.</p>'; $('#lkBtns').innerHTML = ''; setMsg('Waiting for the driver…'); } catch (e) { setMsg(e.message); } };
     $('#lkScan').addEventListener('click', () => L.scan(use)); $('#lkUse').addEventListener('click', () => use($('#lkCode').value));
     if (!Q.has('nocamauto')) L.scan(use); // camera opens right away: point it at Dad's code
   };
   L.on(() => {
-    const t = { idle: '', offering: 'Making a pairing code…', waiting: 'Waiting for her iPad…', answering: 'Making your code…', connecting: 'Connecting…', linked: (L.role === 'host' ? 'CONNECTED: sharing live data with her iPad.' : "CONNECTED TO DAD'S CAR!") + (L.code ? ` PAIR CODE ${L.code}` : ''), reconnecting: L.role === 'host' ? 'Signal dropped: reconnecting…' : "Dad's car dropped out: reconnecting…", lost: L.role === 'host' ? 'Link lost. Tap SHARE again to re-pair.' : "Lost Dad's car, so it's practice for now. Tap JOIN to re-pair." }[L.state] || '';
+    const t = { idle: '', offering: 'Making a pairing code…', waiting: 'Waiting for the passenger device…', answering: 'Making your code…', connecting: 'Connecting…', linked: (L.role === 'host' ? 'CONNECTED: sharing live data with the passenger device.' : "CONNECTED TO THE DRIVER CAR!") + (L.code ? ` PAIR CODE ${L.code}` : ''), reconnecting: L.role === 'host' ? 'Signal dropped: reconnecting…' : "The driver car dropped out: reconnecting…", lost: L.role === 'host' ? 'Link lost. Tap SHARE again to re-pair.' : "Lost the driver car, so it's practice for now. Tap JOIN to re-pair." }[L.state] || '';
     if ($('#linkPanel') && !$('#linkPanel').classList.contains('hidden')) setMsg(t);
     const sm = $('#shareMsg'), jm = $('#joinMsg'); if (sm && L.role !== 'guest') sm.textContent = L.state === 'idle' ? sm.dataset.def || sm.textContent : t; if (jm && L.role !== 'host') jm.textContent = L.state === 'idle' ? jm.dataset.def || jm.textContent : t;
     const bs = $('#btnShare'); if (bs) { bs.textContent = L.role === 'host' && L.state !== 'idle' ? 'STOP SHARING' : 'SHARE TO PASSENGER'; bs.classList.toggle('on', L.role === 'host' && L.state === 'linked'); }
     const bj = $('#btnJoin'); if (bj) bj.classList.toggle('on', L.role === 'guest' && L.state === 'linked');
     { let rp = $('#lkRepair'); const show = L.role === 'guest' && L.state === 'lost' && document.body.classList.contains('kidon');
-      if (show && !rp) { rp = document.createElement('button'); rp.id = 'lkRepair'; rp.className = 'lkrepair'; rp.textContent = "🔗 RE-PAIR WITH DAD"; rp.addEventListener('click', () => { rp.remove(); L.openJoin(); }); document.body.appendChild(rp); }
+      if (show && !rp) { rp = document.createElement('button'); rp.id = 'lkRepair'; rp.className = 'lkrepair'; rp.textContent = "🔗 RE-PAIR WITH DRIVER"; rp.addEventListener('click', () => { rp.remove(); L.openJoin(); }); document.body.appendChild(rp); }
       if (!show && rp) rp.remove(); }
     if (L.state === 'linked' && L.role === 'guest') setTimeout(() => { const p = $('#linkPanel'); if (p && L.state === 'linked') { p.classList.add('hidden'); const st = $('#settings'); if (st) st.classList.add('hidden'); } }, 1800); // back to her game
   });
@@ -9664,7 +9679,9 @@ var qrcode = function() {
   // Portrait Mode is opt-in. Landscape stays the default so a mounted phone does not flip.
   ZD.portrait = {
     KEY: 'zdash.orient',
+    session: null,
     pref() {
+      if (this.session === 'portrait' || this.session === 'landscape') return this.session;
       if (params.get('portrait') === '1') return 'portrait';
       if (params.get('portrait') === '0') return 'landscape';
       try { return localStorage.getItem(this.KEY) === 'portrait' ? 'portrait' : 'landscape'; } catch (e) { return 'landscape'; }
@@ -9675,11 +9692,17 @@ var qrcode = function() {
     // Match the approved 390×844 portrait layout on real phones and on ~980px WebView / desktop-site viewports.
     k() { return ZD.clamp(Math.min(window.innerWidth / 390, window.innerHeight / 844), 0.75, 2.8); },
     lock(mode) { try { const o = screen.orientation; if (o && o.lock) o.lock(mode).catch(() => {}); } catch (e) {} },
+    notifyParent(next) {
+      if (window.parent === window) return;
+      try { window.parent.postMessage({ type: 'zdash:tilt', portrait: next === 'portrait' }, '*'); } catch (e) {}
+    },
     set(mode, persist) {
       const next = mode === 'portrait' ? 'portrait' : 'landscape';
+      this.session = next;
       if (persist !== false && !params.has('portrait')) try { localStorage.setItem(this.KEY, next); } catch (e) {}
       this.lock(next);
       this.sync();
+      if (persist !== false) this.notifyParent(next);
     },
     sync() {
       const kid = this.kid(), pref = this.pref(), viewP = this.viewPortrait();
@@ -10727,6 +10750,12 @@ var qrcode = function() {
   $('#btnOrient') && $('#btnOrient').addEventListener('click', toggleOrient);
   $('#tglOrient') && $('#tglOrient').addEventListener('click', toggleOrient);
   $('#btnUsePortrait') && $('#btnUsePortrait').addEventListener('click', () => ZD.portrait.set('portrait'));
+  addEventListener('message', (e) => {
+    const d = e && e.data; if (!d || d.type !== 'zdash:tilt' || typeof d.portrait !== 'boolean') return;
+    if (window.parent === window) return;
+    if (e.source && e.source !== window.parent) return;
+    ZD.portrait.set(d.portrait ? 'portrait' : 'landscape', false);
+  });
   $('#scrPick') && $('#scrPick').addEventListener('click', () => {
     const menu = $('#scrMenu'); if (!menu) return;
     const open = menu.hidden; menu.hidden = !open; document.body.classList.toggle('scr-open', open);
@@ -10808,7 +10837,8 @@ var qrcode = function() {
   }
   $('#btnClose').addEventListener('click', () => SET.close());
   { // Settings close: a pinned ✕ that's always on screen (the CLOSE button sits at the very bottom of a long panel on short phones), tap outside the panel or press Esc
-    const st = $('#settings'), pn = st.querySelector('.panel'), x = document.createElement('button'); x.id = 'btnCloseX'; x.className = 'closex'; x.type = 'button'; x.setAttribute('aria-label', 'Close settings'); x.textContent = '✕'; pn.prepend(x);
+    const st = $('#settings'), pn = st.querySelector('.panel'), x = document.createElement('button'); x.id = 'btnCloseX'; x.className = 'closex'; x.type = 'button'; x.setAttribute('aria-label', 'Close settings'); x.textContent = '✕';
+    const head = document.createElement('div'); head.className = 'sethead'; const title = document.createElement('span'); title.className = 'sethead-title'; title.textContent = 'SETTINGS'; head.appendChild(title); head.appendChild(x); pn.prepend(head);
     const close = () => SET.close(); x.addEventListener('click', close);
     st.addEventListener('pointerdown', (e) => { if (e.target === st) close(); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !st.classList.contains('hidden')) close(); }); }
@@ -10828,9 +10858,30 @@ var qrcode = function() {
   $('#btnObd2').addEventListener('click', connectLive);
   $('#btnLogs2').addEventListener('click', () => { hideSplash(); SET.open(); setTimeout(() => { const h = $('#btnExportRun'); h && h.closest('.row').previousElementSibling.scrollIntoView({ block: 'start' }); }, 60); }); // into the app with no adapter: drive logs, EXPORT RUN, replay
   $('#btnDemo').addEventListener('click', () => { phoneFullscreen(); startDemo(); });
+  // Fullscreen helpers: iframe embeds may omit allowfullscreen, so every request/exit is caught and never left unhandled.
+  function zdFsPromise(p) { try { if (p && typeof p.then === 'function') return p.then((v) => v, () => {}); } catch (e) {} return Promise.resolve(); }
+  function zdRequestFs(el) {
+    try {
+      if (!el) return Promise.resolve();
+      if (document.fullscreenEnabled === false || document.webkitFullscreenEnabled === false) return Promise.resolve();
+      if (typeof el.requestFullscreen === 'function') {
+        try { return zdFsPromise(el.requestFullscreen({ navigationUI: 'hide' })); }
+        catch (e) { try { return zdFsPromise(el.requestFullscreen()); } catch (e2) {} }
+      }
+      if (typeof el.webkitRequestFullscreen === 'function') return zdFsPromise(el.webkitRequestFullscreen());
+    } catch (e) {}
+    return Promise.resolve();
+  }
+  function zdExitFs() {
+    try {
+      if (typeof document.exitFullscreen === 'function') return zdFsPromise(document.exitFullscreen());
+      if (typeof document.webkitExitFullscreen === 'function') return zdFsPromise(document.webkitExitFullscreen());
+    } catch (e) {}
+    return Promise.resolve();
+  }
   // small "tap for fullscreen" button in the header whenever fullscreen isn't active (and the browser supports it)
   function syncFsBtn() { const can = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen), fs = !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches; $('#btnFs').classList.toggle('hidden', !can || fs); }
-  $('#btnFs').addEventListener('click', () => { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; const el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen && el.webkitRequestFullscreen(); if (p && p.then) p.then(() => { try { ZD.portrait.lock(ZD.portrait.pref()); } catch (e) {} }).catch(() => {}); } catch (e) {} });
+  $('#btnFs').addEventListener('click', () => { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; zdRequestFs(document.documentElement).then(() => { try { if (document.fullscreenElement || document.webkitFullscreenElement) ZD.portrait.lock(ZD.portrait.pref()); } catch (e) {} }); } catch (e) {} });
   document.addEventListener('fullscreenchange', syncFsBtn); document.addEventListener('webkitfullscreenchange', syncFsBtn); syncFsBtn();
   // phones: go fullscreen + lock landscape on the START DEMO tap (needs a user gesture; silently ignored where unsupported)
   /* Installed app (display-mode standalone or fullscreen) is already full screen.
@@ -10839,9 +10890,9 @@ var qrcode = function() {
      for fullscreen on the first tap. */
   const FS = { want: true };
   const fsMode = () => matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
-  addEventListener('pointerdown', () => { if (!FS.want || document.fullscreenElement || document.webkitFullscreenElement || !fsMode()) return; if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) { FS.want = false; return; } FS.want = false; try { const el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : null; if (p) p.catch(() => { FS.want = true; }); } catch (e) {} }, true);
+  addEventListener('pointerdown', () => { if (!FS.want || document.fullscreenElement || document.webkitFullscreenElement || !fsMode()) return; if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) { FS.want = false; return; } FS.want = false; zdRequestFs(document.documentElement).then(() => { if (!(document.fullscreenElement || document.webkitFullscreenElement)) FS.want = true; }); }, true);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') FS.want = true; });
-  function phoneFullscreen() { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; if (!matchMedia('(pointer: coarse)').matches || document.fullscreenElement) return; const el = document.documentElement; const p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : null; if (p) p.then(() => ZD.portrait.lock(document.body.classList.contains('kidon') ? 'landscape' : ZD.portrait.pref())).catch(() => {}); } catch (e) {} }
+  function phoneFullscreen() { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; if (!matchMedia('(pointer: coarse)').matches || document.fullscreenElement) return; zdRequestFs(document.documentElement).then(() => { try { if (document.fullscreenElement || document.webkitFullscreenElement) ZD.portrait.lock(document.body.classList.contains('kidon') ? 'landscape' : ZD.portrait.pref()); } catch (e) {} }); } catch (e) {} }
   // performance toggles
   function renderPerf() { $('#tglLow').textContent = `LOW DETAIL: ${ZD.perf.low ? 'ON' : 'OFF'}`; $('#tglLow').classList.toggle('on', ZD.perf.low); $('#tglFps').textContent = `FPS COUNTER: ${ZD.perf.fps ? 'ON' : 'OFF'}`; $('#tglFps').classList.toggle('on', ZD.perf.fps); $('#fps').classList.toggle('hidden', !ZD.perf.fps); }
   $('#tglLow').addEventListener('click', () => { ZD.perf.set('low', !ZD.perf.low); renderPerf(); });
@@ -12101,7 +12152,7 @@ var qrcode = function() {
       root.querySelector('#kMenuB').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (K.menuOpen) kResume(); else kPause(); });
       root.querySelector('[data-m="resume"]').addEventListener('click', () => kResume()); root.querySelector('#kPzX').addEventListener('click', (e) => { e.stopPropagation(); kResume(); }); /* ✕ (inside the panel, top-left): RESUME in a game, just close on DRIVE */ root.querySelector('[data-m="home"]').addEventListener('click', () => { setTab('drive'); kMenuShow(true); }); /* HOME = the full-screen main menu */ } // kid MENU / PAUSE
     $('#kGear').addEventListener('click', () => { if (ZD.Settings) ZD.Settings.toggle(); else $('#settings').classList.remove('hidden'); });
-    $('#kFs').addEventListener('click', () => { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; const el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen && el.webkitRequestFullscreen(); if (p && p.then) p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch (e) {} });
+    $('#kFs').addEventListener('click', () => { try { if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return; const req = (el) => { try { if (document.fullscreenEnabled === false || document.webkitFullscreenEnabled === false) return Promise.resolve(); if (el.requestFullscreen) { try { const p = el.requestFullscreen({ navigationUI: 'hide' }); if (p && p.then) return p.then((v) => v, () => {}); } catch (e) { try { const p = el.requestFullscreen(); if (p && p.then) return p.then((v) => v, () => {}); } catch (e2) {} } } if (el.webkitRequestFullscreen) { const p = el.webkitRequestFullscreen(); if (p && p.then) return p.then((v) => v, () => {}); } } catch (e) {} return Promise.resolve(); }; req(document.documentElement).then(() => { try { if ((document.fullscreenElement || document.webkitFullscreenElement) && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }); } catch (e) {} });
     const syncFs = () => { const can = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen), fs = !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches; $('#kFs').classList.toggle('hidden', !can || fs); };
     document.addEventListener('fullscreenchange', syncFs); syncFs();
     $('#kDrvShift').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 14, [PINK, YEL]); drvShiftTap(performance.now() / 1000, 'button'); });
@@ -13221,8 +13272,8 @@ var qrcode = function() {
     if (txt !== FP.lastTxt) { FP.el.textContent = txt; FP.lastTxt = txt; } FP.el.classList.toggle('hot', !!hot); }
   function fpsSet(on) { FP.on = on; try { localStorage.setItem(FPSK, on ? '1' : '0'); } catch (e) {} if (FP.el) FP.el.classList.toggle('hidden', !on); if (on && FP.el) FP.el.classList.remove('hidden'); fpsRow(); }
   function fpsRow() { const panel = document.querySelector('#settings .panel'); if (!panel) return; let r = document.getElementById('kFpsRow');
-    if (!r) { r = document.createElement('div'); r.id = 'kFpsRow'; r.className = 'kidrow kidonly'; r.innerHTML = '<button id="tglKFps" class="tgl"></button><span class="mute">Parent / debug: tiny frame-rate readout at the top edge of Passenger Mode (FPS, 1-second min, last spike time). Off for Ellie.</span>'; panel.appendChild(r);
-      r.querySelector('button').addEventListener('click', async () => { const RO = ZD.Roles; if (!FP.on && RO && RO.hasPass && RO.hasPass() && !(await RO.gate('Enter the parent passcode to show FPS'))) return; fpsSet(!FP.on); }); }
+    if (!r) { r = document.createElement('div'); r.id = 'kFpsRow'; r.className = 'kidrow kidonly'; r.innerHTML = '<button id="tglKFps" class="tgl"></button><span class="mute">Debug: tiny frame-rate readout at the top edge of Passenger Mode (FPS, 1-second min, last spike time). Off by default.</span>'; panel.appendChild(r);
+      r.querySelector('button').addEventListener('click', async () => { const RO = ZD.Roles; if (!FP.on && RO && RO.hasPass && RO.hasPass() && !(await RO.gate('Enter the driver passcode to show FPS'))) return; fpsSet(!FP.on); }); }
     r.querySelector('button').textContent = `SHOW FPS: ${FP.on ? 'ON' : 'OFF'}`; }
   // ---------------- loop ----------------
   let lastT = performance.now(), hudT = 0;
@@ -13261,7 +13312,7 @@ var qrcode = function() {
     if (ZD.Link) ZD.Link.onShift((ev) => onShift(ev, false));
     const tg = $('#tglKid'); if (tg) tg.addEventListener('click', async () => { const RO = ZD.Roles; /* device roles: only the driver device leaves Passenger Mode, with the parent passcode */
       if (K.on && RO && !RO.canDrive()) { toast('This is a passenger device', 2600); return; }
-      if (K.on && RO && RO.needsPass() && !(await RO.gate('Enter the parent passcode for DAD MODE'))) return;
+      if (K.on && RO && RO.needsPass() && !(await RO.gate('Enter the driver passcode to leave Passenger Mode'))) return;
       setOn(!K.on); if (ZD.Settings) ZD.Settings.close(); else $('#settings').classList.add('hidden'); });
     /*reopen*/ let sess = null; try { sess = sessionStorage.getItem('zd.sess'); } catch (e) {} const cold = !sess || Q.has('zdcold'), kidDev = !!(ZD.Roles && ZD.Roles.isPassengerDev()), keep = Q.has('zdpwa') ? '?zdpwa' : '';
     const pwa = Q.has('zdpwa') || !!(window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches), base = location.pathname.replace(/[^/]*$/, '');
@@ -13269,9 +13320,9 @@ var qrcode = function() {
     if (cold && !Q.has('stay') && !window.ZD_JR && kidDev) { location.replace(base + 'jr.html' + keep); return; } /* KID device: always her own start screen */
     try { sessionStorage.setItem('zd.sess', '1'); } catch (e) {} K.coldKid = cold && kidDev && !!window.ZD_JR;
     let on = false; try { on = localStorage.getItem(MODE) === '1'; } catch (e) {} if (cold && !kidDev) on = false; /* ADULT cold launch: never resume Passenger Mode (zdash.kidOn only holds within a session) */
-    { const pn = $('#settings .panel'); if (pn && !$('#zdDevRow')) { const r = document.createElement('div'); r.id = 'zdDevRow'; r.className = 'row zdDevRow'; r.innerHTML = '<button id="btnDrvMode" class="tgl">🚗 DRIVER MODE</button><button id="btnKidDev" class="tgl">MAKE THIS ELLIE\'S DEVICE</button><span class="mute">DRIVER MODE switches this device back to Dad\'s driver app (parent passcode).</span>'; pn.insertBefore(r, pn.firstChild);
-      r.querySelector('#btnDrvMode').addEventListener('click', async () => { const RO = ZD.Roles; if (RO && RO.gate && !(await RO.gate('Enter the parent passcode for DRIVER MODE'))) return; if (RO && RO.setDevMode) RO.setDevMode('adult'); try { localStorage.setItem(MODE, '0'); sessionStorage.removeItem('zd.sess'); } catch (e) {} location.replace(base + keep); });
-      r.querySelector('#btnKidDev').addEventListener('click', () => { const RO = ZD.Roles; if (RO && RO.setDevMode) RO.setDevMode('kid'); toast("This is now Ellie's device: it opens on her start screen", 3200); }); } }
+    { const pn = $('#settings .panel'); if (pn && !$('#zdDevRow')) { const r = document.createElement('div'); r.id = 'zdDevRow'; r.className = 'row zdDevRow'; r.innerHTML = '<button id="btnDrvMode" class="tgl">🚗 DRIVER MODE</button><button id="btnKidDev" class="tgl">MAKE THIS A PASSENGER DEVICE</button><span class="mute">DRIVER MODE switches this device back to the driver app (driver passcode).</span>'; const head = pn.querySelector('.sethead'); if (head && head.nextSibling) pn.insertBefore(r, head.nextSibling); else pn.insertBefore(r, pn.firstChild);
+      r.querySelector('#btnDrvMode').addEventListener('click', async () => { const RO = ZD.Roles; if (RO && RO.gate && !(await RO.gate('Enter the driver passcode for DRIVER MODE'))) return; if (RO && RO.setDevMode) RO.setDevMode('adult'); try { localStorage.setItem(MODE, '0'); sessionStorage.removeItem('zd.sess'); } catch (e) {} location.replace(base + keep); });
+      r.querySelector('#btnKidDev').addEventListener('click', () => { const RO = ZD.Roles; if (RO && RO.setDevMode) RO.setDevMode('kid'); toast("This is now a passenger device: it opens on the passenger start screen", 3200); }); } }
     if (Q.has('passenger')) on = Q.get('passenger') !== '0';
     const jr = !!window.ZD_JR || !!(ZD.Roles && ZD.Roles.isPassengerDev()); if (jr) on = true; // Z-DASH JR home-screen icon: always opens straight into Passenger Mode (not saved, so Dad's icon is unaffected)
     if (Q.get('ktab')) K.tab = Q.get('ktab') === 'ride' ? 'boost' : Q.get('ktab');

@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "settings-300-no-overflow",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 282,
+        "clientWidth": 282,
+        "overflow": false,
+        "hasHead": true,
+        "overlapX": false,
+        "text": "SETTINGS\n\u2715\n\ud83d\ude97 DRIVER MODE\nMAKE THIS A PASSENGER DEVICE\nDRIVER MODE switches this device back to the driver app (driver passcode).\nPASSENGER MODE: OFF\nPassenger Mode: DRIVE \u00b7 CAR \u00b7 ROAD game \u00b7 BOOST \u00b7 GARAGE. Your screens, layout and live data stay exactly as they are, and this same toggle brings them back.\nSHARE TO PASSENGER\nSend live data from this phone to the passenger device's Passenger Mode (same Wi-Fi or this phone's hotspot, no internet needed). Pair once per drive with two QR codes.\nSET DRIVER PASSCODE\nNo passcode yet: Passenger Mode can be left without one. Set it here and this phone becomes the driver device.\nORIENTATION \u00b7 landscape stays locked unless you switch \u00b7 saved on this phone\nPORTRAIT MODE: ON\nOne tap switches the dash to a stacked portrait layout. Landscape stays the default so the phone can sit on the mount.\nPERFORMANCE \u00b7 for slower phones \u00b7 saved on this phone\nLOW DETAIL: OFF\nKEEP SCREEN ON: ON\nScreen awake \u2713 (video fallback)\nFPS COUNTER: OFF\nLow detail: pixel ratio capped at 1\u00d7, glow and bloom off, simplified 3D car (fewer edge lines). Use the FPS counter to compare.\nMUSIC \u00b7 NOW PLAYING panel (turn it on in LAYOUT) \u00b7 saved on this phone\nDEMO TRACK\nSPOTIFY\nOFF\nMUSIC SYNC: OFF\nSPOTIFY CLIENT ID\nCONNECT SPOTIFY\nDemo track: a made-up sample song, no account needed.\nHow to set up Spotify (one time, about 5 minutes)\nDATA SOURCE\nLIVE ADAPTER\nDEMO DRIVE\nREPLAY A LOG (CSV)\n\nA live OBD adapter is the main source. The demo runs on simulated data. Saved drive logs (or any CSV) can be replayed.\n\nOBD ADAPTER\nOBDLink MX+\nOBDLink LX\nOBDLink CX\nGeneric ELM327 (Bluetooth)\nGeneric ELM327 (Wi-Fi)\nEcuTek EVI-BT (ECU Connect only)\nOBDLink LX: connects via Chrome (Web Serial, Android 138+) or the Android app. Close other OBD apps first: one app at a time.\nDRIVE LOGS \u00b7 every drive is saved automatically \u00b7 export and send these for tuning\nEXPORT RUN\nRun recorder: idle (starts when the OBD adapter connects) \u00b7 0 runs saved (keeps last 5)\nDec 22, 3:28 AM \u00b7 SIM (demo) \u00b7 0 rows \u00b7 0 shifts \u00b7 RECORDING\nEXPORT / SHARE\nREPLAY\nSHIFT LIGHT (RPM)\nCRUISE START\nSHIFT\nRACE START\nSHIFT\nHEALTH WATCH LIMITS\nIAT \u00b0F\nOIL \u00b0F\nBOOST MAX\nLOW BOOST @WOT\nMIN ETHANOL %\nIDLE DIP RPM\nWARM \u00b0F\nMAINTENANCE\nROTREX SX150 FLUID EVERY\nMI\nFUEL\nTANK SIZE\nGAL\nSIM\nREPLAY SPEED 1\u00d7\nREPLAY CONNECT ANIMATION\nCLOSE"
+      }
+    },
+    {
+      "name": "settings-300-sethead",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "settings-300-x-no-overlap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "settings-300-copy-clean",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "settings-360-no-overflow",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 342,
+        "clientWidth": 342,
+        "overflow": false,
+        "hasHead": true,
+        "overlapX": false,
+        "text": "SETTINGS\n\u2715\n\ud83d\ude97 DRIVER MODE\nMAKE THIS A PASSENGER DEVICE\nDRIVER MODE switches this device back to the driver app (driver passcode).\nPASSENGER MODE: OFF\nPassenger Mode: DRIVE \u00b7 CAR \u00b7 ROAD game \u00b7 BOOST \u00b7 GARAGE. Your screens, layout and live data stay exactly as they are, and this same toggle brings them back.\nSHARE TO PASSENGER\nSend live data from this phone to the passenger device's Passenger Mode (same Wi-Fi or this phone's hotspot, no internet needed). Pair once per drive with two QR codes.\nSET DRIVER PASSCODE\nNo passcode yet: Passenger Mode can be left without one. Set it here and this phone becomes the driver device.\nORIENTATION \u00b7 landscape stays locked unless you switch \u00b7 saved on this phone\nPORTRAIT MODE: ON\nOne tap switches the dash to a stacked portrait layout. Landscape stays the default so the phone can sit on the mount.\nPERFORMANCE \u00b7 for slower phones \u00b7 saved on this phone\nLOW DETAIL: OFF\nKEEP SCREEN ON: ON\nScreen awake \u2713 (video fallback)\nFPS COUNTER: OFF\nLow detail: pixel ratio capped at 1\u00d7, glow and bloom off, simplified 3D car (fewer edge lines). Use the FPS counter to compare.\nMUSIC \u00b7 NOW PLAYING panel (turn it on in LAYOUT) \u00b7 saved on this phone\nDEMO TRACK\nSPOTIFY\nOFF\nMUSIC SYNC: OFF\nSPOTIFY CLIENT ID\nCONNECT SPOTIFY\nDemo track: a made-up sample song, no account needed.\nHow to set up Spotify (one time, about 5 minutes)\nDATA SOURCE\nLIVE ADAPTER\nDEMO DRIVE\nREPLAY A LOG (CSV)\n\nA live OBD adapter is the main source. The demo runs on simulated data. Saved drive logs (or any CSV) can be replayed.\n\nOBD ADAPTER\nOBDLink MX+\nOBDLink LX\nOBDLink CX\nGeneric ELM327 (Bluetooth)\nGeneric ELM327 (Wi-Fi)\nEcuTek EVI-BT (ECU Connect only)\nOBDLink LX: connects via Chrome (Web Serial, Android 138+) or the Android app. Close other OBD apps first: one app at a time.\nDRIVE LOGS \u00b7 every drive is saved automatically \u00b7 export and send these for tuning\nEXPORT RUN\nRun recorder: idle (starts when the OBD adapter connects) \u00b7 0 runs saved (keeps last 5)\nDec 22, 3:28 AM \u00b7 SIM (demo) \u00b7 0 rows \u00b7 0 shifts \u00b7 RECORDING\nEXPORT / SHARE\nREPLAY\nSHIFT LIGHT (RPM)\nCRUISE START\nSHIFT\nRACE START\nSHIFT\nHEALTH WATCH LIMITS\nIAT \u00b0F\nOIL \u00b0F\nBOOST MAX\nLOW BOOST @WOT\nMIN ETHANOL %\nIDLE DIP RPM\nWARM \u00b0F\nMAINTENANCE\nROTREX SX150 FLUID EVERY\nMI\nFUEL\nTANK SIZE\nGAL\nSIM\nREPLAY SPEED 1\u00d7\nREPLAY CONNECT ANIMATION\nCLOSE"
+      }
+    },
+    {
+      "name": "settings-360-sethead",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "settings-360-x-no-overlap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "settings-360-copy-clean",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "settings-390-no-overflow",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 372,
+        "clientWidth": 372,
+        "overflow": false,
+        "hasHead": true,
+        "overlapX": false,
+        "text": "SETTINGS\n\u2715\n\ud83d\ude97 DRIVER MODE\nMAKE THIS A PASSENGER DEVICE\nDRIVER MODE switches this device back to the driver app (driver passcode).\nPASSENGER MODE: OFF\nPassenger Mode: DRIVE \u00b7 CAR \u00b7 ROAD game \u00b7 BOOST \u00b7 GARAGE. Your screens, layout and live data stay exactly as they are, and this same toggle brings them back.\nSHARE TO PASSENGER\nSend live data from this phone to the passenger device's Passenger Mode (same Wi-Fi or this phone's hotspot, no internet needed). Pair once per drive with two QR codes.\nSET DRIVER PASSCODE\nNo passcode yet: Passenger Mode can be left without one. Set it here and this phone becomes the driver device.\nORIENTATION \u00b7 landscape stays locked unless you switch \u00b7 saved on this phone\nPORTRAIT MODE: ON\nOne tap switches the dash to a stacked portrait layout. Landscape stays the default so the phone can sit on the mount.\nPERFORMANCE \u00b7 for slower phones \u00b7 saved on this phone\nLOW DETAIL: OFF\nKEEP SCREEN ON: ON\nScreen awake \u2713 (video fallback)\nFPS COUNTER: OFF\nLow detail: pixel ratio capped at 1\u00d7, glow and bloom off, simplified 3D car (fewer edge lines). Use the FPS counter to compare.\nMUSIC \u00b7 NOW PLAYING panel (turn it on in LAYOUT) \u00b7 saved on this phone\nDEMO TRACK\nSPOTIFY\nOFF\nMUSIC SYNC: OFF\nSPOTIFY CLIENT ID\nCONNECT SPOTIFY\nDemo track: a made-up sample song, no account needed.\nHow to set up Spotify (one time, about 5 minutes)\nDATA SOURCE\nLIVE ADAPTER\nDEMO DRIVE\nREPLAY A LOG (CSV)\n\nA live OBD adapter is the main source. The demo runs on simulated data. Saved drive logs (or any CSV) can be replayed.\n\nOBD ADAPTER\nOBDLink MX+\nOBDLink LX\nOBDLink CX\nGeneric ELM327 (Bluetooth)\nGeneric ELM327 (Wi-Fi)\nEcuTek EVI-BT (ECU Connect only)\nOBDLink LX: connects via Chrome (Web Serial, Android 138+) or the Android app. Close other OBD apps first: one app at a time.\nDRIVE LOGS \u00b7 every drive is saved automatically \u00b7 export and send these for tuning\nEXPORT RUN\nRun recorder: idle (starts when the OBD adapter connects) \u00b7 0 runs saved (keeps last 5)\nDec 22, 3:28 AM \u00b7 SIM (demo) \u00b7 0 rows \u00b7 0 shifts \u00b7 RECORDING\nEXPORT / SHARE\nREPLAY\nSHIFT LIGHT (RPM)\nCRUISE START\nSHIFT\nRACE START\nSHIFT\nHEALTH WATCH LIMITS\nIAT \u00b0F\nOIL \u00b0F\nBOOST MAX\nLOW BOOST @WOT\nMIN ETHANOL %\nIDLE DIP RPM\nWARM \u00b0F\nMAINTENANCE\nROTREX SX150 FLUID EVERY\nMI\nFUEL\nTANK SIZE\nGAL\nSIM\nREPLAY SPEED 1\u00d7\nREPLAY CONNECT ANIMATION\nCLOSE"
+      }
+    },
+    {
+      "name": "settings-390-sethead",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "settings-390-x-no-overlap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "settings-390-copy-clean",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "desktop-settings-row-layout",
+      "pass": true,
+      "detail": "row"
+    },
+    {
+      "name": "iframe-loaded",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no-tilt-on-load",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "starts-portrait",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "tilt-toggles-layout",
+      "pass": true,
+      "detail": {
+        "before": true,
+        "after": false
+      }
+    },
+    {
+      "name": "tilt-postmessage-out",
+      "pass": true,
+      "detail": [
+        {
+          "type": "zdash:tilt",
+          "portrait": false
+        }
+      ]
+    },
+    {
+      "name": "inbound-tilt-portrait",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "inbound-no-echo",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "btnFs-visible-in-iframe",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "fullscreen-no-pageerror",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "fullscreen-no-console-error",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "portrait-url-does-not-write-localstorage",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}
