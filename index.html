@@ -219,9 +219,9 @@ body.zd-portrait .chip b, body.zd-portrait #btnLayout { display: none; }
 body.zd-portrait #btnOrient { order: 4; margin-left: auto; }
 body.zd-portrait #btnFs { order: 5; }
 body.zd-portrait #btnSettings { order: 6; }
-body.zd-portrait #btnOrient, body.zd-portrait #btnFs, body.zd-portrait #btnSettings { width: calc(40px * var(--zd-pk)); height: calc(40px * var(--zd-pk)); min-width: calc(40px * var(--zd-pk)); min-height: calc(40px * var(--zd-pk)); padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: calc(11px * var(--zd-pk)); letter-spacing: 0; }
+body.zd-portrait #btnOrient, body.zd-portrait #btnFs, body.zd-portrait #btnSettings { width: calc(40px * var(--zd-pk)); height: calc(40px * var(--zd-pk)); min-width: calc(40px * var(--zd-pk)); min-height: calc(40px * var(--zd-pk)); max-height: calc(40px * var(--zd-pk)); margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; align-self: center; line-height: 1; font-size: calc(11px * var(--zd-pk)); letter-spacing: 0; color: var(--mute); background: rgba(0,0,0,.6); border: 1px solid #3a1a1e; box-sizing: border-box; overflow: visible; }
 body.zd-portrait #btnOrient { width: auto; min-width: calc(48px * var(--zd-pk)); padding: 0 calc(8px * var(--zd-pk)); }
-body.zd-portrait #btnFs { overflow: hidden; }
+body.zd-portrait #btnFs.fsbtn { margin-right: 0 !important; color: var(--mute) !important; border-color: #3a1a1e !important; }
 body.zd-portrait #btnFs .lbl { display: none; }
 body.zd-portrait #btnSettings { font-size: calc(20px * var(--zd-pk)); }
 body.zd-portrait .zlogo { font-size: calc(20px * var(--zd-pk)); }
@@ -282,6 +282,23 @@ body.zd-portrait .popup { top: 28%; }
   .modebtn button { font-size: 11px; letter-spacing: 2px; padding: 5px 11px; }
   .chips { bottom: 6px; } .big { bottom: 8px; padding: 8px 14px; }
 }
+/* Landscape header tools share one box. Portrait overrides above keep the larger scaled boxes. */
+body:not(.zd-portrait) #hdr #btnFs,
+body:not(.zd-portrait) #hdr #btnOrient,
+body:not(.zd-portrait) #hdr #btnLayout,
+body:not(.zd-portrait) #hdr #btnSettings {
+  box-sizing: border-box; height: 24px; min-height: 24px; max-height: 24px; margin: 0 4px 0 0; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; align-self: center; line-height: 1;
+  font-size: 11px; letter-spacing: 1px; color: var(--mute); background: rgba(0,0,0,.6); border: 1px solid #3a1a1e; overflow: visible;
+}
+body:not(.zd-portrait) #hdr #btnFs,
+body:not(.zd-portrait) #hdr #btnSettings,
+body:not(.zd-portrait) #hdr #btnLayout { width: 24px; min-width: 24px; padding: 0; font-size: 14px; }
+@media (min-width: 941px) {
+  body:not(.zd-portrait) #hdr #btnFs,
+  body:not(.zd-portrait) #hdr #btnLayout { width: auto; min-width: 24px; padding: 0 8px; font-size: 11px; }
+}
+body:not(.zd-portrait) #hdr #btnFs.fsbtn { margin-right: 4px !important; color: var(--mute) !important; border-color: #3a1a1e !important; }
 @media (max-height: 380px) { .modebtn button { font-size: 10px; padding: 4px 9px; } }
 
 /* ================= PASSENGER MODE (kids' version) — only active with body.kidon ================= */
@@ -756,7 +773,7 @@ body:not(.kidon) #kFpsRow { display: none; }
 <meta name="apple-mobile-web-app-title" content="Z-DASH">
 <meta name="application-name" content="Z-DASH">
 <script>try{var _kz=new URLSearchParams(location.search);if(_kz.get('kidz')==='1'||localStorage.getItem('zdash.kidzBtn')==='1')document.documentElement.classList.add('kidz-on');}catch(e){}</script>
-<script>window.ZD_BUILD = '1797894314-world42';
+<script>window.ZD_BUILD = '1797898000-world42';
 /* offline: the service worker caches the app so it runs with no internet after one online visit. Pages load network-first,
    so a new deploy shows straight away. If a newer build takes over while this page is open: reload once by itself when
    nothing is in progress, otherwise show a small "Update ready" button. */
