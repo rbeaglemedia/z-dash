@@ -1,0 +1,477 @@
+{
+ "rooftop": {
+  "base": {
+   "trials": 120,
+   "ok": 46,
+   "hard": 0,
+   "missed": 41,
+   "fell_off": 33,
+   "rate": 0.383,
+   "roofs": 8,
+   "avgRoof_m2": 5640,
+   "avgTop": 21.5
+  },
+  "new": {
+   "trials": 120,
+   "ok": 46,
+   "hard": 0,
+   "missed": 41,
+   "fell_off": 33,
+   "rate": 0.383,
+   "roofs": 8,
+   "avgRoof_m2": 5640,
+   "avgTop": 21.5
+  },
+  "ratio": 1.0,
+  "fail_rate_ratio": 1.0
+ },
+ "rooftopEasier_ok": false,
+ "slow": {
+  "vBefore": 9,
+  "bankLaunch": true,
+  "minY": -0.6,
+  "waterSecs": 6.4,
+  "inWaterAvg_mps": 8.6,
+  "out": {
+   "t": 10.4,
+   "v": 17.4,
+   "y": 0,
+   "inWaterAvg": 8.6
+  },
+  "after3s": {
+   "v": 39.2,
+   "y": 0
+  },
+  "hards": 0,
+  "walls": 0,
+  "splash": 1,
+  "wreck": false
+ },
+ "fast": {
+  "vBefore": 23.8,
+  "bankLaunch": true,
+  "minY": -0.6,
+  "waterSecs": 3.2,
+  "inWaterAvg_mps": 9.1,
+  "out": {
+   "t": 5.9,
+   "v": 17.5,
+   "y": 0,
+   "inWaterAvg": 9.1
+  },
+  "after3s": {
+   "v": 38.9,
+   "y": 0
+  },
+  "hards": 0,
+  "walls": 0,
+  "splash": 1,
+  "wreck": false
+ },
+ "loop_fast": {
+  "entryMps": 36.6,
+  "loops": 1,
+  "maxY": 24,
+  "frames": 69,
+  "endV": 63.1,
+  "endYawDeg": 0,
+  "endX": -71,
+  "endZ": 1899,
+  "hards": 0,
+  "walls": 0,
+  "ground": false
+ },
+ "loop_slow": {
+  "entryMps": 13.6,
+  "loops": 0,
+  "maxY": 9.4,
+  "frames": 112,
+  "endV": 0.2,
+  "endYawDeg": 180,
+  "endX": -80,
+  "endZ": 1393.1,
+  "hards": 0,
+  "walls": 0,
+  "ground": true
+ },
+ "pipe_along": {
+  "maxY": 0,
+  "maxDyFrame": 0,
+  "airFrames": 0,
+  "turns": 0,
+  "hards": 0,
+  "walls": 0,
+  "end": {
+   "x": -95,
+   "z": 494,
+   "v": 65.8
+  }
+ },
+ "pipe_slow": {
+  "maxY": 1.26,
+  "maxDyFrame": 0.05,
+  "airFrames": 0,
+  "turns": 1,
+  "hards": 0,
+  "walls": 0,
+  "end": {
+   "x": -94,
+   "z": 260,
+   "v": 1.1
+  }
+ },
+ "pipe_fast": {
+  "maxY": 5,
+  "maxDyFrame": 2.28,
+  "airFrames": 0,
+  "turns": 0,
+  "hards": 0,
+  "walls": 0,
+  "end": {
+   "x": -144.7,
+   "z": 260,
+   "v": 42.2
+  }
+ },
+ "pipe_geo": {
+  "x0": -127,
+  "x1": -63,
+  "z0": 200,
+  "z1": 320,
+  "H": 5
+ },
+ "ramps": {
+  "n": 51,
+  "kinds": {
+   "big_marked": 6,
+   "medium_marked": 16,
+   "small_marked": 7,
+   "small_hidden": 3,
+   "medium_hidden": 8,
+   "small_hidden_crest": 5,
+   "small_marked_roof": 6
+  },
+  "fails": []
+ },
+ "bank": {
+  "res": {
+   "south": [
+    {
+     "x": -650,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -550,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -350,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -150,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -75,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 30,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 85,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 150,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 350,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 450,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 650,
+     "launched": true,
+     "atZ": 1781.2,
+     "walls": 0,
+     "hards": 0
+    }
+   ],
+   "north": [
+    {
+     "x": -650,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -350,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -200,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": -60,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 30,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 180,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 250,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 450,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    },
+    {
+     "x": 650,
+     "launched": true,
+     "atZ": 1838.8,
+     "walls": 0,
+     "hards": 0
+    }
+   ]
+  },
+  "launched": 20,
+  "total": 20
+ },
+ "parallel": [
+  {
+   "nm": "south_slope",
+   "z": 1777,
+   "endX": 720,
+   "airFrames": 0,
+   "maxDyFrame": 0.033,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  },
+  {
+   "nm": "south_crest",
+   "z": 1779.7,
+   "endX": 722,
+   "airFrames": 0,
+   "maxDyFrame": 0.063,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  },
+  {
+   "nm": "north_slope",
+   "z": 1843,
+   "endX": 720,
+   "airFrames": 0,
+   "maxDyFrame": 0.033,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  },
+  {
+   "nm": "north_crest",
+   "z": 1840.3,
+   "endX": 722,
+   "airFrames": 0,
+   "maxDyFrame": 0.063,
+   "walls": 0,
+   "hards": 0,
+   "minV": 29.8,
+   "maxDrift": 0,
+   "inWater": false
+  }
+ ],
+ "rampsOnRoads": [
+  {
+   "oid": 83,
+   "edge": 76,
+   "kind": "street"
+  },
+  {
+   "oid": 83,
+   "edge": 76,
+   "kind": "street"
+  },
+  {
+   "oid": 84,
+   "edge": 87,
+   "kind": "street"
+  },
+  {
+   "oid": 84,
+   "edge": 87,
+   "kind": "street"
+  },
+  {
+   "oid": 85,
+   "edge": 134,
+   "kind": "street"
+  },
+  {
+   "oid": 85,
+   "edge": 134,
+   "kind": "street"
+  },
+  {
+   "oid": 86,
+   "edge": 163,
+   "kind": "street"
+  },
+  {
+   "oid": 86,
+   "edge": 163,
+   "kind": "street"
+  },
+  {
+   "oid": 87,
+   "edge": 189,
+   "kind": "street"
+  },
+  {
+   "oid": 87,
+   "edge": 189,
+   "kind": "street"
+  },
+  {
+   "oid": 88,
+   "edge": 19,
+   "kind": "highway"
+  },
+  {
+   "oid": 88,
+   "edge": 20,
+   "kind": "highway"
+  }
+ ],
+ "roadsBlocked": [
+  {
+   "id": 20,
+   "kind": "highway",
+   "by": [
+    88
+   ]
+  },
+  {
+   "id": 76,
+   "kind": "street",
+   "by": [
+    83
+   ]
+  },
+  {
+   "id": 87,
+   "kind": "street",
+   "by": [
+    84
+   ]
+  },
+  {
+   "id": 134,
+   "kind": "street",
+   "by": [
+    85
+   ]
+  },
+  {
+   "id": 163,
+   "kind": "street",
+   "by": [
+    86
+   ]
+  },
+  {
+   "id": 189,
+   "kind": "street",
+   "by": [
+    87
+   ]
+  }
+ ],
+ "hoops": 13,
+ "loops": 1,
+ "pipes": 1,
+ "track": 36,
+ "riverSlowsSinksRecovers_ok": true,
+ "loopTraversable_ok": true,
+ "halfPipeTraversable_ok": true,
+ "everyRampLaunches_ok": true,
+ "bankLaunchesEverywhere_ok": true,
+ "bankParallelSmooth_ok": true,
+ "rampsOffRoads_ok": false,
+ "noErrors_ok": true
+}
+ERRORS []
+FAILS rooftopEasier rampsOffRoads
+FAIL

@@ -1,0 +1,37 @@
+Portrait tilt scale regression
+Branch: cursor/portrait-tilt-scale-c209
+Baseline worktree: origin/main @ 46faab0 (merged PR #123)
+ZDASH_DIR under test: /agent/repos/z-dash (this branch, before the final commit)
+
+Suites (one browser at a time):
+
+smoke: PASS (SMOKE PASS, world.html city counts, no page errors)
+bench: PASS paired FPS ratio median 1.01 (5 poses, 3 rounds, base vs this branch). FPS median base 11.6 / new 11.8. Headless swiftshader, so absolute FPS is low; the ratio is the check.
+w1equiv: PASS ALL 12 RUNS IDENTICAL (touch 1-6 and tilt 1-6, SEC=75, index.html vs origin/main). errors []
+JR passcode suite: NOT RUN (ZD_TEST_PASSCODE unset). w1equiv was run on its own.
+
+fly3 / world2 (python playwright, ZDASH_DIR=this branch):
+  fly3approach exit 0
+  fly3center exit 0
+  fly3closed exit 0
+  fly3facing exit 0
+  fly3glide exit 0 (log is a clean rerun; the first run also exited 0)
+  fly3gtatest exit 1 — TypeError simT None. Same on rerun. Pre-existing headless flake (also reported on PR #123). world.html, not this change.
+  fly3mom harness exit 0 but the log prints FAIL. Same failing checks on origin/main:
+    slow_hop_settles, butter_float_to_stop, approach_butter, peak_tallest, rhythm_30s, near_sustain
+    rhythm_30s is the accepted headless fail. The other five fail the same way on main in this environment.
+  fly3pull exit 1 — #kTilt bounding_box timeout. Same failure on origin/main. Pre-existing (also reported on PR #123). This is the kid-flight tilt control in world.html, not #btnOrient.
+  fly3stuck exit 0
+  fly3test exit 0
+  fly3tiltq exit 0
+  fly3touch exit 0
+  fly3wings exit 0
+  fly3city exit 0
+  fly3land exit 0
+  garageztest exit 0
+  world2test exit 0
+
+Screenshots: test-results/portrait-tilt/before and after
+  980x2122, 390x844, 393x852 dpr 3, 412x915 dpr 2.625, ipad 768x1024 dpr 2, phone landscape 844x390 dpr 2
+  After 980x2122: --zd-pk 2.5128, header 116px, #btnFs icon only, #btnOrient TILT
+  After 390x844: --zd-pk 1.0000, header 46px, layout matches the approved preview aside from the TILT label

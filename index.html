@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <title>Z-DASH · 370Z</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23000%22/%3E%3Cpath d=%22M14 14h36v8L26 44h24v8H14v-8l24-22H14z%22 fill=%22%23ff2a3d%22/%3E%3C/svg%3E">
@@ -207,7 +207,8 @@ body.kidon .rotate .usebtn { display: none !important; }
 #btnOrient.on { color: #fff; border-color: var(--red); }
 /* ---- portrait driver layout (opt-in; landscape HUD stays unchanged) ---- */
 body.zd-portrait #app { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
-body.zd-portrait #hdr { height: 46px; min-height: 46px; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 0 8px; padding-right: 8px; }
+body.zd-portrait { --zd-pk: 1; }
+body.zd-portrait #hdr { height: calc(46px * var(--zd-pk)); min-height: calc(46px * var(--zd-pk)); flex-wrap: nowrap; align-items: center; gap: calc(8px * var(--zd-pk)); padding: 0 calc(8px * var(--zd-pk)); }
 body.zd-portrait .brand { min-width: 0; gap: 6px; align-items: center; }
 body.zd-portrait .name, body.zd-portrait .sub { display: none; }
 body.zd-portrait #tabs { display: none; }
@@ -218,14 +219,18 @@ body.zd-portrait .chip b, body.zd-portrait #btnLayout { display: none; }
 body.zd-portrait #btnOrient { order: 4; margin-left: auto; }
 body.zd-portrait #btnFs { order: 5; }
 body.zd-portrait #btnSettings { order: 6; }
-body.zd-portrait #btnOrient, body.zd-portrait #btnFs, body.zd-portrait #btnSettings { width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0; }
-body.zd-portrait #btnOrient { width: auto; min-width: 48px; padding: 0 8px; }
-body.zd-portrait #btnSettings { font-size: 20px; }
-body.zd-portrait .modebtn { left: 10px; right: 10px; width: auto; bottom: auto; display: flex; }
-body.zd-portrait .modebtn button { flex: 1; min-height: 40px; font-size: 14px; letter-spacing: 2px; padding: 8px 10px; }
+body.zd-portrait #btnOrient, body.zd-portrait #btnFs, body.zd-portrait #btnSettings { width: calc(40px * var(--zd-pk)); height: calc(40px * var(--zd-pk)); min-width: calc(40px * var(--zd-pk)); min-height: calc(40px * var(--zd-pk)); max-height: calc(40px * var(--zd-pk)); margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; align-self: center; line-height: 1; font-size: calc(11px * var(--zd-pk)); letter-spacing: 0; color: var(--mute); background: rgba(0,0,0,.6); border: 1px solid #3a1a1e; box-sizing: border-box; overflow: visible; }
+body.zd-portrait #btnOrient { width: auto; min-width: calc(48px * var(--zd-pk)); padding: 0 calc(8px * var(--zd-pk)); }
+body.zd-portrait #btnFs.fsbtn { margin-right: 0 !important; color: var(--mute) !important; border-color: #3a1a1e !important; }
+body.zd-portrait #btnFs .lbl { display: none; }
+body.zd-portrait #btnSettings { font-size: calc(20px * var(--zd-pk)); }
+body.zd-portrait .zlogo { font-size: calc(20px * var(--zd-pk)); }
+body.zd-portrait #scrPick { min-height: calc(36px * var(--zd-pk)); padding: 0 calc(10px * var(--zd-pk)); font-size: calc(12px * var(--zd-pk)); }
+body.zd-portrait .modebtn { left: calc(10px * var(--zd-pk)); right: calc(10px * var(--zd-pk)); width: auto; bottom: auto; display: flex; }
+body.zd-portrait .modebtn button { flex: 1; min-height: calc(40px * var(--zd-pk)); font-size: calc(14px * var(--zd-pk)); letter-spacing: calc(2px * var(--zd-pk)); padding: calc(8px * var(--zd-pk)) calc(10px * var(--zd-pk)); }
 #scrPick { display: none; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border: 1px solid #3a1a1e; background: rgba(255,42,61,.08); color: #fff; font: 800 12px 'Orbitron', sans-serif; letter-spacing: 1px; cursor: pointer; }
 #scrMenu { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.72); }
-body.zd-portrait.scr-open #scrMenu { display: flex; align-items: flex-start; justify-content: center; padding: calc(env(safe-area-inset-top) + 54px) 12px 12px; }
+body.zd-portrait.scr-open #scrMenu { display: flex; align-items: flex-start; justify-content: center; padding: calc(env(safe-area-inset-top) + 54px * var(--zd-pk)) calc(12px * var(--zd-pk)) calc(12px * var(--zd-pk)); }
 #scrMenu .sheet { width: min(420px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border: 1px solid #ff2a3d; background: #0a0506; box-shadow: 0 0 24px rgba(255,42,61,.35); }
 #scrMenu button { min-height: 48px; font: 800 13px 'Orbitron', sans-serif; letter-spacing: 1px; color: #e9e3e4; background: rgba(255,42,61,.06); border: 1px solid #3a1a1e; cursor: pointer; }
 #scrMenu button.on { color: #fff; border-color: #ff2a3d; box-shadow: 0 0 10px rgba(255,42,61,.35) inset; }
@@ -277,6 +282,23 @@ body.zd-portrait .popup { top: 28%; }
   .modebtn button { font-size: 11px; letter-spacing: 2px; padding: 5px 11px; }
   .chips { bottom: 6px; } .big { bottom: 8px; padding: 8px 14px; }
 }
+/* Landscape header tools share one box. Portrait overrides above keep the larger scaled boxes. */
+body:not(.zd-portrait) #hdr #btnFs,
+body:not(.zd-portrait) #hdr #btnOrient,
+body:not(.zd-portrait) #hdr #btnLayout,
+body:not(.zd-portrait) #hdr #btnSettings {
+  box-sizing: border-box; height: 24px; min-height: 24px; max-height: 24px; margin: 0 4px 0 0; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; align-self: center; line-height: 1;
+  font-size: 11px; letter-spacing: 1px; color: var(--mute); background: rgba(0,0,0,.6); border: 1px solid #3a1a1e; overflow: visible;
+}
+body:not(.zd-portrait) #hdr #btnFs,
+body:not(.zd-portrait) #hdr #btnSettings,
+body:not(.zd-portrait) #hdr #btnLayout { width: 24px; min-width: 24px; padding: 0; font-size: 14px; }
+@media (min-width: 941px) {
+  body:not(.zd-portrait) #hdr #btnFs,
+  body:not(.zd-portrait) #hdr #btnLayout { width: auto; min-width: 24px; padding: 0 8px; font-size: 11px; }
+}
+body:not(.zd-portrait) #hdr #btnFs.fsbtn { margin-right: 4px !important; color: var(--mute) !important; border-color: #3a1a1e !important; }
 @media (max-height: 380px) { .modebtn button { font-size: 10px; padding: 4px 9px; } }
 
 /* ================= PASSENGER MODE (kids' version) — only active with body.kidon ================= */
@@ -751,7 +773,7 @@ body:not(.kidon) #kFpsRow { display: none; }
 <meta name="apple-mobile-web-app-title" content="Z-DASH">
 <meta name="application-name" content="Z-DASH">
 <script>try{var _kz=new URLSearchParams(location.search);if(_kz.get('kidz')==='1'||localStorage.getItem('zdash.kidzBtn')==='1')document.documentElement.classList.add('kidz-on');}catch(e){}</script>
-<script>window.ZD_BUILD = '1797884517-world42';
+<script>window.ZD_BUILD = '1797898000-world42';
 /* offline: the service worker caches the app so it runs with no internet after one online visit. Pages load network-first,
    so a new deploy shows straight away. If a newer build takes over while this page is open: reload once by itself when
    nothing is in progress, otherwise show a small "Update ready" button. */
@@ -804,7 +826,7 @@ html.pc-mode .khome:not(.kmain){top:4vh;transform:translate(-50%,0);max-height:9
     <div class="right">
       <a id="btnNeonZ" class="neonz" href="jr.html" title="Kid Z" aria-label="Kid Z"><b>Z</b><small>KID Z</small></a>
       <span id="srcChip" class="chip"><i></i><b>SIM</b></span>
-      <button id="btnFs" class="editbtn fsbtn hidden" title="Tap for fullscreen">⛶<span class="lbl"> FULL</span></button><button id="btnOrient" class="editbtn" title="Switch Portrait / Landscape">▯<span class="lbl"> PORT</span></button><button id="btnLayout" class="editbtn" title="Edit Drive-screen layout (or long-press the Drive screen)">✎<span class="lbl"> LAYOUT</span></button><button id="btnSettings" class="icon" title="Settings">⚙</button>
+      <button id="btnFs" class="editbtn fsbtn hidden" title="Tap for fullscreen">⛶<span class="lbl"> FULL</span></button><button id="btnOrient" class="editbtn" title="Tilt the dash">TILT</button><button id="btnLayout" class="editbtn" title="Edit Drive-screen layout (or long-press the Drive screen)">✎<span class="lbl"> LAYOUT</span></button><button id="btnSettings" class="icon" title="Settings">⚙</button>
     </div>
   </header>
 
@@ -9650,6 +9672,8 @@ var qrcode = function() {
     kid() { return document.body.classList.contains('kidon'); },
     viewPortrait() { return window.innerHeight > window.innerWidth; },
     on() { return !this.kid() && this.pref() === 'portrait'; },
+    // Match the approved 390×844 portrait layout on real phones and on ~980px WebView / desktop-site viewports.
+    k() { return ZD.clamp(Math.min(window.innerWidth / 390, window.innerHeight / 844), 0.75, 2.8); },
     lock(mode) { try { const o = screen.orientation; if (o && o.lock) o.lock(mode).catch(() => {}); } catch (e) {} },
     set(mode, persist) {
       const next = mode === 'portrait' ? 'portrait' : 'landscape';
@@ -9661,9 +9685,11 @@ var qrcode = function() {
       const kid = this.kid(), pref = this.pref(), viewP = this.viewPortrait();
       const layout = !kid && pref === 'portrait';
       document.body.classList.toggle('zd-portrait', layout);
+      if (layout) document.body.style.setProperty('--zd-pk', this.k().toFixed(4));
+      else document.body.style.removeProperty('--zd-pk');
       const show = kid ? (viewP && window.innerWidth <= 700) : (pref !== 'portrait' && viewP);
       document.body.classList.toggle('show-rotate', show);
-      const btn = $('#btnOrient'); if (btn) { btn.classList.toggle('on', pref === 'portrait'); btn.textContent = pref === 'portrait' ? 'LAND' : 'PORT'; btn.title = pref === 'portrait' ? 'Switch to Landscape' : 'Switch to Portrait Mode'; }
+      const btn = $('#btnOrient'); if (btn) { btn.classList.toggle('on', pref === 'portrait'); btn.textContent = 'TILT'; btn.title = 'Tilt the dash'; }
       const tg = $('#tglOrient'); if (tg) { tg.textContent = `PORTRAIT MODE: ${pref === 'portrait' ? 'ON' : 'OFF'}`; tg.classList.toggle('on', pref === 'portrait'); }
       const mb = $('#modeBtn'); if (mb && !layout) { mb.style.top = ''; mb.style.bottom = ''; }
     },
@@ -10020,7 +10046,8 @@ var qrcode = function() {
     return L;
   }
   function drawDrivePortrait() {
-    let { ctx, w, h } = ZD.fit($('#cv-drive')); const f = S.F || {}, nowT = performance.now(), dt = Math.min(0.05, (nowT - (S.driveT || nowT)) / 1000); S.driveT = nowT;
+    let { ctx, w, h } = ZD.fit($('#cv-drive')); const pk = ZD.portrait.k(); ctx.save(); ctx.scale(pk, pk); w /= pk; h /= pk;
+    const f = S.F || {}, nowT = performance.now(), dt = Math.min(0.05, (nowT - (S.driveT || nowT)) / 1000); S.driveT = nowT;
     ZD.grid(ctx, w, h, 32, 0.045);
     const SL = S.ex ? S.ex.cfg.shiftLight[S.mode] : { start: 5800, shift: 7000 };
     const gNow = f.gear >= 1 ? f.gear : (f.clutch !== true && S.scorer && S.scorer.gear) || 0, topGear = gNow >= (C.topGear || 6), SLc = topGear ? { start: C.redline - 800, shift: C.redline - 300 } : SL;
@@ -10060,13 +10087,13 @@ var qrcode = function() {
       T(ctx, String(Math.round(rpm / 10) * 10), w - pad - 2, heroY + 62, 44, rc, 'right', 'num', 800, hot ? 12 : 8);
     }
     if (L.gear) {
-      const gy = heroY + heroH - 70; S.gearRect = [pad, gy, 64, 66];
+      const gy = heroY + heroH - 70; S.gearRect = [pad * pk, gy * pk, 64 * pk, 66 * pk];
       T(ctx, 'GEAR', pad + 2, gy, 10, COL.MUTE, 'left', 'txt', 700);
       ctx.save(); ctx.strokeStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 10; ctx.lineWidth = 1.5; ctx.strokeRect(pad, gy + 4, 54, 56); ctx.restore();
       T(ctx, gear, pad + 27, gy + 46, 36, '#ffffff', 'center', 'num', 800, 14);
     }
     const modeY = heroY + heroH + 6;
-    const mb = $('#modeBtn'); if (mb) { mb.style.top = modeY + 'px'; mb.style.bottom = 'auto'; }
+    const mb = $('#modeBtn'); if (mb) { mb.style.top = (modeY * pk) + 'px'; mb.style.bottom = 'auto'; }
     const tileTop = modeY + modeH + 6, tileBot = h - 8, tileH = Math.max(56, tileBot - tileTop);
     const tiles = [];
     const tempsOn = !!L.temps, race = S.mode === 'race';
@@ -10105,9 +10132,10 @@ var qrcode = function() {
       else if (k === 'afr') { T(ctx, 'AFR', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); T(ctx, ZD.fmt(f.afr, 1), x + tw / 2, midY, big, afrCol(f.afr || 14.7), 'center', 'num', 800); }
       else if (k === 'tpms') { T(ctx, 'TIRES PSI', x + 10, y + 16, 11, COL.MUTE, 'left', 'txt', 700); const tp = f.tpms || {}; T(ctx, `FL ${tp.FL != null ? tp.FL.toFixed(0) : '--'}  FR ${tp.FR != null ? tp.FR.toFixed(0) : '--'}`, x + tw / 2, y + th * 0.52, 14, COL.TXT, 'center', 'num', 700); T(ctx, `RL ${tp.RL != null ? tp.RL.toFixed(0) : '--'}  RR ${tp.RR != null ? tp.RR.toFixed(0) : '--'}`, x + tw / 2, y + th * 0.78, 14, COL.TXT, 'center', 'num', 700); }
     });
-    { const np = $('#npDrive'), show = !!L.music && !!ZD.Music; if (show) { if (!np.dataset.bound) { ZD.npBind(np); np.dataset.bound = 1; } const nw = Math.min(300, w - 20), nh = 52, key = ['p', Math.round(w / 2 - nw / 2), Math.round(h - nh - 8)].join(',');
-        if (np.dataset.k !== key) { np.dataset.k = key; np.style.left = `${w / 2 - nw / 2}px`; np.style.top = `${h - nh - 8}px`; np.style.transform = 'none'; } }
+    { const np = $('#npDrive'), show = !!L.music && !!ZD.Music; if (show) { if (!np.dataset.bound) { ZD.npBind(np); np.dataset.bound = 1; } const nw = Math.min(300, w - 20), nh = 52, key = ['p', pk.toFixed(3), Math.round((w / 2 - nw / 2) * pk), Math.round((h - nh - 8) * pk)].join(',');
+        if (np.dataset.k !== key) { np.dataset.k = key; np.style.left = `${(w / 2 - nw / 2) * pk}px`; np.style.top = `${(h - nh - 8) * pk}px`; np.style.transformOrigin = '0 0'; np.style.transform = `scale(${pk})`; } }
       np.classList.toggle('hidden', !show); }
+    ctx.restore();
   }
 
   // center-stage 3D chase car, drawn before the overlays
@@ -10519,7 +10547,7 @@ var qrcode = function() {
   }
 
   function drawGaugesPortrait() {
-    const { ctx, w, h } = ZD.fit($('#cv-gauges')), f = S.F || {};
+    let { ctx, w, h } = ZD.fit($('#cv-gauges')), f = S.F || {}; const pk = ZD.portrait.k(); ctx.save(); ctx.scale(pk, pk); w /= pk; h /= pk;
     ZD.grid(ctx, w, h, 32, 0.035);
     const G = [
       ['BOOST', 'PSI', f.boost, { min: -15, max: C.boostGaugeMax, zero: 0, dec: 1, colorFn: (v) => (v > 0.5 ? '#ff2a3d' : '#6d5f62') }],
@@ -10564,9 +10592,10 @@ var qrcode = function() {
     line('rpm', 0, 8000, 'rgba(235,235,245,.6)', 1.8, 0);
     if (!nb) line('b', -15, C.boostGaugeMax, '#ffc040', 2.6, 6);
     line('th', 0, 100, '#ff3b4e', 3.2, 10);
+    ctx.restore();
   }
   function drawDynoPortrait() {
-    const { ctx, w, h } = ZD.fit($('#cv-dyno')), run = S.lastDyno, best = S.bestDyno;
+    let { ctx, w, h } = ZD.fit($('#cv-dyno')), run = S.lastDyno, best = S.bestDyno; const pk = ZD.portrait.k(); ctx.save(); ctx.scale(pk, pk); w /= pk; h /= pk;
     ZD.grid(ctx, w, h, 32, 0.035);
     const gx = 42, gy = 14, gw = w - 58, gh = Math.max(140, h * 0.48), r0 = 2000, r1 = 7500, vmax = 550;
     const X = (r) => gx + ((r - r0) / (r1 - r0)) * gw, Y = (v) => gy + gh - (v / vmax) * gh;
@@ -10590,9 +10619,10 @@ var qrcode = function() {
     let status = run ? `RUN ${S.dyno.runs.length}${best && best !== run ? ` · BEST ${best.peakHp} WHP` : ''}` : 'NO PULL YET';
     if (cur && cur.pts.length > 3) status = `PULL IN PROGRESS · GEAR ${cur.gear}`;
     T(ctx, status, 24, ry + 118, 13, cur ? '#ffb020' : COL.TXT, 'left', 'txt', 700);
+    ctx.restore();
   }
   function drawTripPortrait() {
-    const { ctx, w, h } = ZD.fit($('#cv-trip')), tr = S.trip, sc = S.scorer;
+    let { ctx, w, h } = ZD.fit($('#cv-trip')), tr = S.trip, sc = S.scorer; const pk = ZD.portrait.k(); ctx.save(); ctx.scale(pk, pk); w /= pk; h /= pk;
     ZD.grid(ctx, w, h, 32, 0.035);
     const tiles = [
       ['TRIP TIME', tr.t0 !== null ? tfmt(tr.tLast - tr.t0) : '--'], ['DISTANCE', `${tr.dist.toFixed(1)} MI`],
@@ -10610,9 +10640,10 @@ var qrcode = function() {
     if (F) { T(ctx, String(Math.round(F.range)), 22, fy + 48, 28, F.low ? COL.RED : '#fff', 'left', 'num', 800); T(ctx, F.low ? 'MI TO EMPTY · LOW' : 'MI TO EMPTY', 90, fy + 48, 12, COL.MUTE, 'left', 'txt', 700); }
     const cy = fy + 88; ZD.panel(ctx, 10, cy, w - 20, Math.max(70, h - cy - 70), `COACH · ${S.mode.toUpperCase()}`);
     let y = cy + 28; for (const tip of coachTips().slice(0, 3)) y = ZD.wrap(ctx, '▸ ' + tip, 20, y, w - 40, 14, 12, COL.TXT) + 4;
+    ctx.restore();
   }
   function drawHandlingPortrait() {
-    const { ctx, w, h } = ZD.fit($('#cv-handling')), f = S.F || {};
+    let { ctx, w, h } = ZD.fit($('#cv-handling')), f = S.F || {}; const pk = ZD.portrait.k(); ctx.save(); ctx.scale(pk, pk); w /= pk; h /= pk;
     ZD.grid(ctx, w, h, 32, 0.035);
     const lat = f.latG || 0, lon = f.lonG || 0, v = (f.speed || 0) * 0.44704, LIM = C.tractionG || 0.85;
     const H = (S.hand ||= { trail: [], peakL: 0, peakR: 0, yawF: 0 });
@@ -10634,9 +10665,10 @@ var qrcode = function() {
     const by = ay + ah + 54; ZD.panel(ctx, 10, by, w - 20, Math.max(90, h - by - 28), 'G · YAW');
     T(ctx, `LAT ${lat.toFixed(2)}   LON ${lon.toFixed(2)}`, 24, by + 36, 16, COL.TXT, 'left', 'num', 700);
     T(ctx, `YAW ${H.yawF.toFixed(1)}°/s   PEAK L ${H.peakL.toFixed(2)} · R ${H.peakR.toFixed(2)}`, 24, by + 62, 13, COL.MUTE, 'left', 'txt', 700);
+    ctx.restore();
   }
   function drawRunsPortrait() {
-    const { ctx, w, h } = ZD.fit($('#cv-runs')), X = S.ex; if (!X) return;
+    let { ctx, w, h } = ZD.fit($('#cv-runs')), X = S.ex; if (!X) return; const pk = ZD.portrait.k(); ctx.save(); ctx.scale(pk, pk); w /= pk; h /= pk;
     ZD.grid(ctx, w, h, 32, 0.035);
     const N = { z60: '0-60 MPH', s60130: '60-130 MPH' };
     ['z60', 's60130'].forEach((k, j) => {
@@ -10653,6 +10685,7 @@ var qrcode = function() {
     const ghost = X.cfg.ghost.z60, last = X.lastRun && X.lastRun.kind === 'z60' ? X.lastRun : null;
     T(ctx, ghost ? `GHOST ${ghost.time.toFixed(2)} s` : 'NO GHOST YET', 22, gy + 36, 13, COL.MUTE, 'left', 'txt', 700);
     T(ctx, last ? `LAST ${last.time.toFixed(2)} s` : 'Do a 0-60 from a stop', 22, gy + 58, 13, last ? COL.RED : COL.MUTE, 'left', 'txt', 700);
+    ctx.restore();
   }
 
   // ---------------- power-off summary ----------------
